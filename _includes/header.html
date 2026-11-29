@@ -1,12 +1,16 @@
 {% assign home_path = '/' | relative_url %}
 <header class="site">
   <a class="brand" href="{{ home_path }}">
+    {% if page.digital_practice %}
+    <img src="{{ '/assets/home/digital-palette.svg' | relative_url }}" alt="" width="40" height="43">
+    {% else %}
     <img src="{{ '/assets/home/architects-palette-logo.png' | relative_url }}" alt="" width="40" height="44">
+    {% endif %}
     <span class="brand-name">Architect's Palette<span class="brand-author">Laszlo Andrasi</span></span>
   </a>
   <nav aria-label="Main navigation">
     {% if page.digital_practice %}
-    <a href="#overview">Overview</a><a href="#practice-notes">Practice notes</a><a href="mailto:andrasi.design@gmail.com">Get in touch</a>
+    <a href="#approach">Approach</a><a href="#blogs">Blogs</a><a href="#pw-efforts">PW Efforts</a><a href="#teaching">Teaching</a><a href="#podcast">Podcast</a><a href="#events">Events</a><a href="mailto:andrasi.design@gmail.com">Contact</a>
     {% assign switch_url = home_path %}
     {% assign switch_text = 'Explore architecture' %}
     {% else %}

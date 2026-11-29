@@ -11,26 +11,46 @@ digital_practice: true
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#101519">
   <title>{{ page.title }} | {{ site.title }}</title>
-  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/home/digital-palette.svg' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/home/home.css' | relative_url }}?v=14">
-  <link rel="stylesheet" href="{{ '/assets/home/digital-practice.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/home/digital-practice.css' | relative_url }}?v=2">
 <script src="{{ '/assets/home/practice-switch.js' | relative_url }}?v=9"></script>
 </head>
 <body class="home digital">
   {% include header.html %}
-  <main>
-    <section class="digital-cover" id="overview" aria-labelledby="digital-title">
+  <main id="overview">
+    <section class="digital-cover" id="approach" aria-labelledby="digital-title">
       <div class="digital-heading">
         <h1 id="digital-title">Digital<br>Practice</h1>
+        <p class="approach-intro">I work with project teams to explore how digital tools can help us design more thoughtfully, collaborate more effectively, and make better-informed decisions.</p>
         <p class="development-status">Under development…</p>
       </div>
       <img class="digital-mesh" src="{{ '/assets/home/fold-study.svg' | relative_url }}" width="680" height="440" alt="">
     </section>
-    <section class="practice-notes" id="practice-notes">
-      <h2>Practice notes</h2>
+    <section class="practice-notes" id="blogs">
+      <h2 id="practice-notes">Blogs</h2>
       <ul>
         <li><a href="{% post_url 2024-11-17-Micro-Automation-in-Design %}">Micro Automating Simulation in Architecture with Splash</a></li>
         <li><a href="{% post_url 2024-11-10-Unlocking-Efficiency %}">Unlocking Efficiency with The Latest Digital Tools</a></li>
+      </ul>
+    </section>
+    <section class="practice-notes" id="pw-efforts">
+      <h2>PW Efforts</h2>
+      <ul>
+        <li><a href="{% post_url 2024-11-25-Phil-Freelon-2024 %}">Ecosystem Archival · Perkins&amp;Will’s Phil Freelon competition</a></li>
+      </ul>
+    </section>
+    <section class="practice-notes" id="teaching">
+      <h2>Teaching</h2><p>Teaching materials are under development.</p>
+    </section>
+    <section class="practice-notes" id="podcast">
+      <h2>Podcast</h2><p>Podcast episodes are under development.</p>
+    </section>
+    <section class="practice-notes" id="events">
+      <h2>Events</h2>
+      <ul>
+        <li><a href="{% post_url 2026-10-05-Chicago-Innovate-2026-Symposium %}">Chicago Innovate 2026 · Symposium</a></li>
+        <li><a href="{% post_url 2026-10-05-Chicago-Innovate-2026-Workshops %}">Chicago Innovate 2026 · Workshops</a></li>
       </ul>
     </section>
   </main>

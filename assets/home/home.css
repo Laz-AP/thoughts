@@ -4,8 +4,9 @@ body.home{margin:0;background:var(--bg) url("paper-grain.svg") repeat;color:var(
 body.home a{color:var(--ink)}body.home a:hover{color:#c2255c}
 .mono{font:400 12px 'DM Mono',monospace;color:var(--mute)}
 header.site{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding:14px 40px;border-bottom:1px solid var(--ink);background:#fff;position:sticky;top:0;z-index:20}
-header.site .brand{font-size:20px;font-weight:700;text-decoration:none}
-header.site .brand span{display:block;font-size:14px;font-weight:400;color:var(--mute)}
+header.site .brand{display:inline-flex;align-items:center;gap:10px;font-size:20px;font-weight:700;text-decoration:none}
+header.site .brand img{display:block;width:40px;height:auto;flex:none}
+header.site .brand-author{display:block;font-size:14px;font-weight:400;color:var(--mute)}
 header.site nav{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:15px}
 header.site nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .wrap{max-width:1200px;margin:0 auto;padding:56px 40px 0}

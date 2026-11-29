@@ -73,6 +73,11 @@ summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .reading-body h2{margin:1.5em 0 .5em;line-height:1.25}
 .reading-body img,.reading-body iframe,.reading-body video{max-width:100%}
 .reading-body img{height:auto}
+.essay-figure{margin:1.5rem 0}
+.essay-figure img{width:auto;max-width:100%;max-height:42rem;object-fit:contain;margin:auto;border:0;background:transparent}
+.essay-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.5rem,2vw,1rem);align-items:center}
+.essay-pair img{max-height:26rem}
+.essay-figure figcaption{margin-top:.6rem;color:var(--mute);line-height:1.45}
 .featured-image{margin:20px 0}.featured-image img{display:block;width:100%}
 .reading-body pre{overflow:auto}
 .reading-body .post-date,.reading-body .post-share{font-size:14px;color:var(--mute)}

@@ -50,6 +50,13 @@ figcaption{margin-top:6px;font-size:13px}
   .ep-title{font-size:22px}
 }
 .site nav{align-items:center}
+header.site nav .practice-switch{color:var(--coral);background:#20272b;padding:0 12px;font-style:italic;font-weight:500;white-space:nowrap}
+header.site nav .practice-switch:hover,header.site nav .practice-switch:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.turning-sheet{position:fixed;inset:0;z-index:10000;display:grid;grid-template-columns:repeat(var(--columns),1fr);grid-template-rows:repeat(var(--rows),1fr);overflow:hidden;pointer-events:none}
+.turning-sheet i{background:#101519;transform-origin:50% 0;animation:turn-tile .32s cubic-bezier(.25,.65,.3,1) both}
+.turning-sheet.paper-side i{background:#f5f4f0 url("paper-grain.svg")}
+@keyframes turn-tile{from{transform:perspective(360px) translateY(-35%) rotateX(-89deg);opacity:0}28%{opacity:1}to{transform:perspective(360px) translateY(0) rotateX(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.turning-sheet{display:none}}
 .home .map-filters{padding:0 0 12px}
 .full-map-page .map-filters{padding:8px 16px}
 .archive{border-top:1px solid var(--ink)}

@@ -5,6 +5,13 @@
     <span class="brand-name">Architect's Palette<span class="brand-author">Laszlo Andrasi</span></span>
   </a>
   <nav aria-label="Main navigation">
+    {% if page.digital_practice %}
+    <a href="#overview">Overview</a><a href="#practice-notes">Practice notes</a><a href="mailto:andrasi.design@gmail.com">Get in touch</a>
+    <a class="practice-switch" href="{{ home_path }}">Explore architecture</a>
+    {% else %}
     <a href="{{ home_path }}#map-section">Works</a><a href="{{ home_path }}#episodes">Episodes</a><a href="{{ home_path }}#sketches">Sketches</a><a href="{{ home_path }}#posts">Articles</a><a href="{{ home_path }}#about">About</a><a href="{{ home_path }}#commissions">Commissions</a><a href="{{ home_path }}#contact">Contact</a>
+    <a class="practice-switch" href="{{ '/digital-practice/' | relative_url }}">Explore digital practice</a>
+    {% endif %}
   </nav>
 </header>
+<script defer src="{{ '/assets/home/practice-switch.js' | relative_url }}"></script>

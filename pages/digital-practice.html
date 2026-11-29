@@ -1,0 +1,37 @@
+---
+layout: null
+title: Digital Practice
+permalink: /digital-practice/
+digital_practice: true
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101519">
+  <title>{{ page.title }} | {{ site.title }}</title>
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/home/home.css' | relative_url }}?v=10">
+  <link rel="stylesheet" href="{{ '/assets/home/digital-practice.css' | relative_url }}">
+</head>
+<body class="home digital">
+  {% include header.html %}
+  <main>
+    <section class="digital-cover" id="overview" aria-labelledby="digital-title">
+      <div class="digital-heading">
+        <h1 id="digital-title">Digital<br>Practice</h1>
+        <p class="development-status">Under development…</p>
+      </div>
+      <img class="digital-mesh" src="{{ '/assets/home/fold-study.svg' | relative_url }}" width="680" height="440" alt="">
+    </section>
+    <section class="practice-notes" id="practice-notes">
+      <h2>Practice notes</h2>
+      <ul>
+        <li><a href="{% post_url 2024-11-17-Micro-Automation-in-Design %}">Micro Automating Simulation in Architecture with Splash</a></li>
+        <li><a href="{% post_url 2024-11-10-Unlocking-Efficiency %}">Unlocking Efficiency with The Latest Digital Tools</a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

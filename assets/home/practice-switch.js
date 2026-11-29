@@ -4,6 +4,37 @@
   const key = 'architects-palette.paper-turn';
   const root = document.documentElement;
   let layer, timer, frame;
+  let snapshotModule, sound;
+  let muted = false;
+  try { muted = localStorage.getItem('practice-sounds-muted') === 'true'; } catch {}
+
+  function updateSoundButton() {
+    const button = document.querySelector('.practice-sound');
+    if (!button) return;
+    button.hidden = false;
+    button.setAttribute('aria-pressed', String(!muted));
+    button.title = muted ? 'Enable transition sounds' : 'Mute transition sounds';
+  }
+  document.addEventListener('DOMContentLoaded', updateSoundButton, {once: true});
+  window.addEventListener('pageshow', () => {
+    try { muted = localStorage.getItem('practice-sounds-muted') === 'true'; } catch {}
+    updateSoundButton();
+  });
+  function prepare() {
+    const digital = document.body.classList.contains('digital');
+    if (!sound && !muted) {
+      sound = new Audio(new URL(digital ? 'paper-turn.wav' : 'paper-flutter.wav', grainURL));
+      sound.preload = 'auto';
+    }
+    if (!digital && !snapshotModule && !motion.matches) {
+      snapshotModule = import(new URL('page-snapshot.js', grainURL)).catch(() => null);
+    }
+  }
+  for (const name of ['focusin', 'pointerover', 'pointerdown']) {
+    document.addEventListener(name, event => {
+      if (event.target.closest?.('.practice-switch')) prepare();
+    }, {passive: true});
+  }
 
   function reset() {
     clearTimeout(timer);
@@ -11,6 +42,8 @@
     layer?.remove();
     layer = null;
     delete root.dataset.paperCover;
+    delete root.dataset.pageImage;
+    root.style.removeProperty('--page-image');
   }
   window.addEventListener('pagehide', reset);
 
@@ -22,18 +55,17 @@
     return layer;
   }
 
-  function tiles() {
+  function tiles(hasImage) {
     const paper = overlay('falling');
-    const columns = Math.min(8, Math.max(3, Math.round(innerWidth / 165)));
-    const rows = Math.min(6, Math.max(3, Math.round(innerHeight / 160)));
-    const count = Math.round(columns * rows / 2);
-    const bands = Math.max(2, Math.min(Math.floor(count / 2), Math.round(Math.sqrt(count * innerHeight / innerWidth))));
+    const columns = Math.min(26, Math.max(2, Math.round(innerWidth / 82)));
+    const bands = Math.min(20, Math.max(2, Math.round(innerHeight / 80)));
+    const count = columns * bands;
     const pieces = [];
     for (let r = 0; r < bands; r++) {
       const row = document.createElement('div');
       row.className = 'paper-row';
       row.style.flex = .9 + Math.random() * .2;
-      const length = Math.floor(count / bands) + (r < count % bands ? 1 : 0);
+      const length = columns;
       for (let c = 0; c < length; c++) {
         const piece = document.createElement('div');
         piece.className = 'paper-tile';
@@ -44,6 +76,14 @@
         pieces.push({piece, order: (bands - r - 1) * .85 + (length - c - 1) * .55 + Math.random() * .35});
       }
       paper.append(row);
+    }
+    if (hasImage) {
+      paper.classList.add('has-image');
+      // offsetLeft/Top are the untransformed positions in the full-screen sheet.
+      const positions = pieces.map(({piece}) => [-piece.offsetLeft, -piece.offsetTop]);
+      pieces.forEach(({piece}, i) => {
+        piece.style.backgroundPosition = positions[i][0] + 'px ' + positions[i][1] + 'px';
+      });
     }
     pieces.sort((a, b) => a.order - b.order);
     pieces.forEach(({piece}, i) => piece.style.setProperty('--delay', (100 + 860 * i / (count - 1)) + 'ms'));
@@ -130,12 +170,17 @@
   if (!motion.matches && arrival?.path === location.pathname &&
       Date.now() - arrival.time < 30000 && ['falling','fading'].includes(arrival.effect)) {
     root.dataset.paperCover = '';
+    const hasImage = arrival.effect === 'falling' && arrival.image?.startsWith('data:image/jpeg;base64,');
+    if (hasImage) {
+      root.dataset.pageImage = '';
+      root.style.setProperty('--page-image', 'url("' + arrival.image + '")');
+    }
     function reveal() {
       if (document.readyState === 'loading') return;
       document.removeEventListener('readystatechange', reveal);
       frame = requestAnimationFrame(() => {
         if (motion.matches) { reset(); return; }
-        if (arrival.effect === 'falling') tiles();
+        if (arrival.effect === 'falling') tiles(hasImage);
         else { overlay('fading'); timer = setTimeout(reset, 790); }
         delete root.dataset.paperCover;
       });
@@ -145,21 +190,39 @@
   }
 
   document.addEventListener('click', event => {
+    if (event.target.closest?.('.practice-sound')) {
+      muted = !muted;
+      if (muted) sound?.pause();
+      try { localStorage.setItem('practice-sounds-muted', String(muted)); } catch {}
+      updateSoundButton();
+      return;
+    }
     const link = event.target.closest?.('a.practice-switch');
     if (!link || motion.matches || event.defaultPrevented || event.button !== 0 ||
         event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
     if (layer) return;
     const returning = document.body.classList.contains('digital');
-    function navigate() {
+    prepare();
+    if (sound && !muted) {
+      sound.currentTime = 0;
+      sound.play().catch(() => {});
+    }
+    function navigate(image = null) {
+      const handoff = {path: link.pathname, time: Date.now(), effect: returning ? 'fading' : 'falling'};
       try {
-        sessionStorage.setItem(key, JSON.stringify({
-          path: link.pathname, time: Date.now(), effect: returning ? 'fading' : 'falling'
-        }));
+        sessionStorage.setItem(key, JSON.stringify(handoff));
+        if (image) sessionStorage.setItem(key, JSON.stringify({...handoff, image}));
       } catch { /* Continue to the destination. */ }
       location.assign(link.href);
     }
     if (returning) turnSheet(navigate);
-    else { overlay('cover-in'); timer = setTimeout(navigate, 230); }
+    else {
+      const sheet = overlay('capturing');
+      const capture = snapshotModule.then(module => module?.captureViewport()).catch(() => null);
+      const deadline = new Promise(resolve => { timer = setTimeout(resolve, 1800, null); });
+      Promise.all([Promise.race([capture, deadline]), new Promise(resolve => setTimeout(resolve, 420))])
+        .then(([image]) => { if (layer === sheet) navigate(image); });
+    }
   });
 })();

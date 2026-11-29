@@ -89,6 +89,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCard()});
 const COLORS={video:['#f88379','#c4493e'],site:['#fbd0cb','#c4493e'],project:['#1a1a1a','#1a1a1a']};
 try{
   map=new maplibregl.Map({container:'map',center:[-87.6305,41.8788],zoom:14.6,attributionControl:{compact:true},cooperativeGestures:!!window.AP_COOP});
+  // Read the WebGL buffer during paint; keeping it alive between frames slows normal panning.
+  window.AP_captureMapFrame = () => new Promise(resolve => {
+    map.once('render', () => {
+      try { resolve(map.getCanvas().toDataURL('image/png')); }
+      catch { resolve(null); }
+    });
+    map.triggerRepaint();
+  });
   // Keep the world view free of lettering. Bring cities and street names back in stages.
   map.setStyle('https://tiles.openfreemap.org/styles/positron',{transformStyle:(_previous,style)=>{
     const thresholds={label_city:7,label_city_capital:7,label_town:11,'highway-name-major':14,'highway-name-minor':16};

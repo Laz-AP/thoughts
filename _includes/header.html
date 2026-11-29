@@ -7,10 +7,22 @@
   <nav aria-label="Main navigation">
     {% if page.digital_practice %}
     <a href="#overview">Overview</a><a href="#practice-notes">Practice notes</a><a href="mailto:andrasi.design@gmail.com">Get in touch</a>
-    <a class="practice-switch" href="{{ home_path }}">Explore architecture</a>
+    {% assign switch_url = home_path %}
+    {% assign switch_text = 'Explore architecture' %}
     {% else %}
     <a href="{{ home_path }}#map-section">Works</a><a href="{{ home_path }}#episodes">Episodes</a><a href="{{ home_path }}#sketches">Sketches</a><a href="{{ home_path }}#posts">Articles</a><a href="{{ home_path }}#about">About</a><a href="{{ home_path }}#commissions">Commissions</a><a href="{{ home_path }}#contact">Contact</a>
-    <a class="practice-switch" href="{{ '/digital-practice/' | relative_url }}">Explore digital practice</a>
+    {% assign switch_url = '/digital-practice/' | relative_url %}
+    {% assign switch_text = 'Explore digital practice' %}
     {% endif %}
+    <span class="practice-controls">
+      <button class="practice-sound" type="button" aria-label="Transition sounds" aria-pressed="true" title="Mute transition sounds" hidden>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3z"/>
+          <path class="sound-waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+          <path class="sound-muted" d="m16 9 6 6m0-6-6 6"/>
+        </svg>
+      </button>
+      <a class="practice-switch" href="{{ switch_url }}">{{ switch_text }}</a>
+    </span>
   </nav>
 </header>

@@ -27,8 +27,8 @@ section[id]{scroll-margin-top:84px}
 .home .map-filters{padding:0 0 12px;border:0;background:none}
 /* sections */
 .episode{display:flex;flex-wrap:wrap;gap:32px}
-.video{flex:1 1 560px;min-width:0;aspect-ratio:16/9;background:#000;position:relative}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.episode > .video{flex:1 1 560px;min-width:0;aspect-ratio:16/9;background:#000;position:relative}
+.episode > .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .ep-info{flex:1 1 320px;min-width:0}
 .ep-title{margin-top:6px;font-size:26px;line-height:1.2;font-weight:700}
 .ep-thumbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}

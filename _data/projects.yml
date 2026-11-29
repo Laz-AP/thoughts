@@ -9,6 +9,19 @@
   image_alt: Public-area interior from the Hotel del Coronado portfolio study
   lat: 32.68075
   lng: -117.17877
+- id: intercontinental-san-antonio
+  name: InterContinental San Antonio Riverwalk
+  city: San Antonio
+  region: San Antonio, Texas
+  kind: project
+  story: LEO A DALY · Designer and project architect
+  summary: I led the design of the hotel’s public areas and worked on their architectural development and documentation.
+  location_note: 111 E. Pecan Street, downtown San Antonio
+  sketch: Projects/intercontinental-san-antonio.jpg
+  image_alt: Portfolio rendering of the InterContinental hotel entrance and illuminated canopy
+  lat: 29.428967
+  lng: -98.492777
+  project_url: https://www.ihg.com/intercontinental/hotels/us/en/san-antonio/satpn/hoteldetail
 - id: west-la-va
   name: West Los Angeles VA Patient Tower
   city: Los Angeles

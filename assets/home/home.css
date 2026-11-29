@@ -30,9 +30,9 @@ figcaption{margin-top:6px;font-size:13px}
 .note{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--ink);padding:20px;text-decoration:none;color:var(--ink)}
 .note strong{font-size:18px;line-height:1.25}.note .ex{font-size:14px;color:var(--mute)}
 .two{display:flex;flex-wrap:wrap;gap:40px}
-#about{flex:1 1 400px;min-width:0}#commissions{flex:1 1 560px;min-width:0}
-.about{display:grid;grid-template-columns:clamp(96px,28%,152px) 1fr;gap:clamp(12px,2vw,20px);align-items:start}
-.about .portrait{display:block;width:100%;height:auto}
+#about{flex:1.7 1 580px;min-width:0}#commissions{flex:1 1 360px;min-width:0}
+.about{display:grid;gap:16px}
+.about-banner{display:block;width:100%;height:auto}
 .about p{margin:0 0 12px;font-size:15px;line-height:1.55;color:var(--mute)}
 .comm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .comm img{height:auto;aspect-ratio:4/3}

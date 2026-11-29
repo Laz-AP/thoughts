@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <link rel="stylesheet" href="https://laz-ap.github.io/thoughts/assets/map/map.css?v=3">
-<link rel="stylesheet" href="https://laz-ap.github.io/thoughts/assets/home/home.css?v=6">
+<link rel="stylesheet" href="https://laz-ap.github.io/thoughts/assets/home/home.css?v=7">
 </head>
 <body class="home">
 {% assign root = "https://laz-ap.github.io/thoughts" %}
@@ -71,7 +71,7 @@
   <div id="about">
     <h2>About</h2>
     <div class="about">
-      <img class="portrait" src="{{ img }}{{ site.data.home.about.photo }}" alt="Laszlo Andrasi" width="1028" height="1028" loading="lazy">
+      <img class="about-banner" src="{{ img }}{{ site.data.home.about.banner }}" alt="Laszlo Andrasi wearing a VR headset beside illustrations of the Monadnock, Wrigley, and Home Insurance buildings in Chicago." width="2172" height="724" loading="lazy">
       <div><p>{{ site.data.home.about.text }}</p>
         <details><summary>More about me</summary>{% capture biography %}{% include about-bio.md %}{% endcapture %}{{ biography | markdownify }}</details>
         <a href="https://issuu.com/andrasi_design/docs/architects_palette_portfolio_summer24">View my portfolio</a></div>

@@ -5,6 +5,7 @@ body.home a{color:var(--ink)}body.home a:hover{color:#c2255c}
 .mono{font:400 12px 'DM Mono',monospace;color:var(--mute)}
 header.site{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding:14px 40px;border-bottom:1px solid var(--ink);background:#fff;position:sticky;top:0;z-index:20}
 header.site .brand{font-size:20px;font-weight:700;text-decoration:none}
+header.site .brand span{display:block;font-size:14px;font-weight:400;color:var(--mute)}
 header.site nav{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:15px}
 header.site nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .wrap{max-width:1200px;margin:0 auto;padding:56px 40px 0}
@@ -15,7 +16,7 @@ section[id]{scroll-margin-top:84px}
 .map-hero#main{height:580px;border:1px solid var(--ink);background:#e9e7e1}
 .map-hero .toggle{position:absolute;right:16px;top:16px;z-index:4;background:#fff}
 .map-hero .legend{left:16px;bottom:16px;z-index:4}
-.map-hero .card{top:auto;bottom:16px;right:16px;left:auto;width:320px;max-height:calc(100% - 32px);padding:0 0 4px}
+.map-hero .card{top:auto;bottom:16px;right:16px;left:auto;width:320px;max-height:calc(100% - 90px);padding:0 0 4px}
 .map-hero .card h2{font-size:18px;margin:0}
 .map-hero .card>*{margin-left:16px;margin-right:16px}
 .map-hero .card .x{margin:0;right:4px;top:4px;background:rgba(255,255,255,.9)}
@@ -43,7 +44,9 @@ figcaption{margin-top:6px;font-size:13px}
 .two{display:flex;flex-wrap:wrap;gap:40px}
 #about{flex:1 1 400px;min-width:0}#commissions{flex:1 1 560px;min-width:0}
 .about{display:flex;gap:20px;align-items:flex-start}
-.about img{width:140px;height:170px;object-fit:cover;flex:none;border:1px solid var(--line)}
+.about-art{position:relative;width:min(44%,220px);flex:none;padding-bottom:24px}
+.about-art .rendering{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.about-art .portrait{position:absolute;bottom:0;left:8px;width:34%;aspect-ratio:1;object-fit:cover;border:3px solid var(--bg);border-radius:50%}
 .about p{margin:0 0 12px;font-size:15px;line-height:1.55;color:var(--mute)}
 .comm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .comm img{height:auto;aspect-ratio:4/3}
@@ -65,7 +68,7 @@ figcaption{margin-top:6px;font-size:13px}
   .map-hero .card img.main{margin:12px 0 8px;width:calc(100% - 40px)}
   .fullmap{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;border:1px solid var(--ink);background:#fff;text-decoration:none;font-weight:500;font-size:14px;position:absolute;right:12px;top:64px;z-index:4;padding:0 12px;margin:0}
   .sketch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .about{flex-direction:column}.about img{width:100%;height:auto;aspect-ratio:3/2}
+  .about{flex-direction:column}.about-art{width:min(100%,300px)}
   .comm{grid-template-columns:repeat(3,minmax(0,1fr))}
   .ep-title{font-size:22px}
 }

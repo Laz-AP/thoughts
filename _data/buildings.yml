@@ -3,6 +3,7 @@
 # Image paths are relative to assets/img/. post is the page address on this site.
 # footprint accepts a GeoJSON geometry or polygon coordinates; otherwise use the map data.
 - id: home-insurance
+  city: Chicago
   name: Home Insurance Building site
   region: Chicago Loop
   story: Building story 01
@@ -18,6 +19,7 @@
   post: Home-Insurance-Building-Site
   footprint: [[[-87.632049,41.879608],[-87.631831,41.879608],[-87.631831,41.879832],[-87.632049,41.879832],[-87.632049,41.879608]]]
 - id: monadnock
+  city: Chicago
   name: Monadnock Building
   region: Chicago Loop
   story: Building story 02
@@ -32,7 +34,10 @@
     - Buildings/monadnock/title.jpg
   video: https://www.youtube.com/watch?v=q4H36vUXXDM
   post: Monadnock-Building
+  # City of Chicago Building Footprints, ID 360441 (53 W Jackson).
+  footprint: [[[-87.629668,41.876972],[-87.629690,41.877543],[-87.629668,41.877543],[-87.629689,41.878079],[-87.629438,41.878085],[-87.629395,41.876977],[-87.629668,41.876972]]]
 - id: wrigley
+  city: Chicago
   name: Wrigley Building
   region: River North
   story: Building story 03

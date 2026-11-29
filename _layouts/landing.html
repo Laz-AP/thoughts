@@ -17,9 +17,9 @@
 {% assign root = "https://laz-ap.github.io/thoughts" %}
 {% assign img = root | append: "/assets/img/" %}
 <header class="site">
-  <a class="brand" href="{{ root }}/">Architect's Palette</a>
+  <a class="brand" href="{{ root }}/home-draft">Architect's Palette<span>Laszlo Andrasi</span></a>
   <nav aria-label="Sections">
-    <a href="#map-section">Map</a><a href="#episodes">Episodes</a><a href="#sketches">Sketches</a><a href="#practice">Practice</a><a href="#about">About</a><a href="#commissions">Commissions</a>
+    <a href="#map-section">Works</a><a href="#episodes">Episodes</a><a href="#sketches">Sketches</a><a href="#practice">Practice</a><a href="#about">About</a><a href="#commissions">Commissions</a>
   </nav>
 </header>
 
@@ -82,7 +82,10 @@
   <div id="about">
     <h2>About</h2>
     <div class="about">
-      <img src="{{ img }}{{ site.data.home.about.photo }}" alt="Laszlo Andrasi" loading="lazy">
+      <div class="about-art">
+        <img class="rendering" src="{{ img }}{{ site.data.home.about.artwork }}" alt="Laszlo's ink-and-watercolor rendering of the Wrigley Building" loading="lazy">
+        <img class="portrait" src="{{ img }}{{ site.data.home.about.photo }}" alt="Laszlo Andrasi" loading="lazy">
+      </div>
       <div><p>{{ site.data.home.about.text }}</p><p><a href="{{ root }}/about">More about me</a></p></div>
     </div>
   </div>

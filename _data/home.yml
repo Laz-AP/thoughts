@@ -17,8 +17,9 @@ sketches:
   - {img: Home/sketch-6.jpg, label: Robie House}
 
 about:
-  photo: Home/about.jpg
-  text: "I'm Laz, an architect, artist and tech enthusiast. I'm the Design Application Manager for the Chicago studio of Perkins&Will, where I lead digital initiatives, and I teach and sketch on the side."
+  photo: Home/laszlo-wrigley.jpg
+  artwork: Buildings/wrigley/ink-and-watercolor.jpg
+  text: "I'm Laszlo, an architect, artist and tech enthusiast. I'm the Digital Practice Manager for the Chicago studio of Perkins&Will, where I lead digital initiatives, and I teach and sketch on the side."
 
 commissions:
   - {img: Home/commission-pencil.jpg, label: Pencil sketch}

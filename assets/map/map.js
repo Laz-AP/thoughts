@@ -10,7 +10,7 @@ function open(b){
   card.classList.add('open');main.classList.add('has-card');
   card.querySelector('.x').onclick=closeCard;
   card.querySelectorAll('.thumbs img').forEach(i=>i.onclick=()=>$('mainImg').src=i.dataset.src);
-  card.querySelector('.x').focus();
+  card.querySelector('.x').focus({preventScroll:true});
 }
 const regions=[...new Set(B.map(b=>b.region||'Other'))];
 $('list').innerHTML=regions.map(r=>`<div class="rh">${esc(r)}</div>`+B.filter(b=>(b.region||'Other')===r).map(b=>`<button class="item" data-id="${b.id}">${b.sketch?`<img src="${IMG(b.sketch)}" alt="">`:`<span class="item-ph"></span>`}<span><b>${esc(b.name)}</b><br><small>${esc(b.story)}</small><br>${esc(b.summary)}</span></button>`).join('')).join('');
@@ -47,12 +47,35 @@ const COLORS={video:['#f88379','#c4493e'],site:['#fbd0cb','#c4493e'],project:['#
 try{
   map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/positron',center:[-87.6305,41.8788],zoom:14.6,attributionControl:{compact:true},cooperativeGestures:!!window.AP_COOP});
   map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-left');
-  const pins={}, outlined={};
+  const cityZoom=12, outlineZoom=15.5;
+  const pins={}, outlined={}, cities=new Map();
+  function marker(label,kind,location,action){
+    const el=document.createElement('button');
+    el.type='button';
+    el.className='pin '+kind;
+    el.setAttribute('role','button');
+    el.title=label;
+    el.onclick=action;
+    new maplibregl.Marker({element:el,anchor:'center'}).setLngLat(location).addTo(map);
+    el.setAttribute('aria-label',label);
+    return el;
+  }
   B.forEach(b=>{
-    const el=document.createElement('button');el.className='pin '+b.kind;el.setAttribute('aria-label',b.name);
-    el.onclick=()=>open(b);
-    new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat([b.lng,b.lat]).addTo(map);
-    pins[b.id]=el;
+    pins[b.id]=marker(b.name,b.kind,[b.lng,b.lat],()=>{goTo(b);open(b)});
+    const city=b.city||b.region||b.name;
+    if(!cities.has(city))cities.set(city,[]);
+    cities.get(city).push(b);
+  });
+  const cityMarkers=[];
+  cities.forEach((projects,city)=>{
+    const area=new maplibregl.LngLatBounds();
+    projects.forEach(b=>area.extend([b.lng,b.lat]));
+    const label=city+' · '+projects.length+(projects.length===1?' project':' projects');
+    cityMarkers.push(marker(label,'city',area.getCenter(),()=>{
+      closeCard();
+      const camera=map.cameraForBounds(area,{padding:60,maxZoom:14.6});
+      map.easeTo({center:area.getCenter(),zoom:Math.max(cityZoom,camera?.zoom??cityZoom),duration:RM?0:650});
+    }));
   });
   // Show all buildings on first view (Evanston is far north of the Loop).
   const bounds=new maplibregl.LngLatBounds();B.forEach(b=>bounds.extend([b.lng,b.lat]));
@@ -91,35 +114,41 @@ try{
 
   function addOutline(b,geom){
     const id='o-'+b.id,[fill,line]=COLORS[b.kind]||COLORS.video;
-    map.addSource(id,{type:'geojson',data:{type:'Feature',geometry:geom}});
-    map.addLayer({id:id+'-f',type:'fill',source:id,paint:{'fill-color':fill,'fill-opacity':0.9}});
-    map.addLayer({id:id+'-l',type:'line',source:id,paint:{'line-color':line,'line-width':2,'line-dasharray':b.kind==='site'?[2,2]:[1]}});
+    map.addSource(id,{type:'geojson',data:{type:'Feature',properties:{},geometry:geom}});
+    map.addLayer({id:id+'-f',minzoom:outlineZoom,type:'fill',source:id,paint:{'fill-color':fill,'fill-opacity':0.85}});
+    const stroke={'line-color':line,'line-width':2};
+    if(b.kind==='site')stroke['line-dasharray']=[2,2];
+    map.addLayer({id:id+'-l',minzoom:outlineZoom,type:'line',source:id,paint:stroke});
     map.on('click',id+'-f',()=>open(b));
     map.on('mouseenter',id+'-f',()=>map.getCanvas().style.cursor='pointer');
     map.on('mouseleave',id+'-f',()=>map.getCanvas().style.cursor='');
     outlined[b.id]=true;
   }
-  function sync(){
+  function syncDots(){
     const z=map.getZoom();
+    cityMarkers.forEach(el=>el.hidden=z>=cityZoom);
+    B.forEach(b=>pins[b.id].hidden=z<cityZoom||(outlined[b.id]&&z>=outlineZoom));
+  }
+  function syncOutlines(){
     B.forEach(b=>{
       if(!outlined[b.id]){
         if(b.footprint){
           const geometry=Array.isArray(b.footprint)?{type:'Polygon',coordinates:b.footprint}:b.footprint;
           addOutline(b,geometry);
         }
-        else if(z>=15.5){
+        else if(map.getZoom()>=outlineZoom){
           // Use the map's own building shape if it is loaded at this spot.
           const g=pickBuilding(b);
           if(g) addOutline(b,g);
         }
       }
-      // Defer to the outline when there is one; otherwise keep the pin.
-      pins[b.id].style.display=(outlined[b.id]&&z>=15.5)?'none':'';
     });
-    // Hide outline layers when zoomed out so pins read clearly.
-    B.forEach(b=>{if(outlined[b.id])['-f','-l'].forEach(s=>map.setLayoutProperty('o-'+b.id+s,'visibility',z>=15.5?'visible':'none'))});
+    syncDots();
   }
-  map.on('idle',sync);map.on('zoomend',sync);
+  syncDots();
+  map.on('zoom',syncDots);
+  map.on('load',syncOutlines);
+  map.on('idle',syncOutlines);
   map.on('error',e=>{ if(!map.loaded()) view(true) });
 }catch(e){view(true)}
 if(typeof maplibregl==='undefined') view(true);

@@ -1,6 +1,6 @@
 :root{--ink:#1a1a1a;--mute:#5c5952;--bg:#f5f4f0;--line:#e4e1da;--coral:#f88379;--coral-d:#c4493e}
 *{box-sizing:border-box}
-body.home{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;line-height:1.5}
+body.home{margin:0;background:var(--bg) url("paper-grain.svg") repeat;color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;line-height:1.5}
 body.home a{color:var(--ink)}body.home a:hover{color:#c2255c}
 .mono{font:400 12px 'DM Mono',monospace;color:var(--mute)}
 header.site{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding:14px 40px;border-bottom:1px solid var(--ink);background:#fff;position:sticky;top:0;z-index:20}

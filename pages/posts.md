@@ -1,6 +1,6 @@
 ---
 layout: section-redirect
-title: All articles
+title: Articles
 permalink: /posts
 section: posts
 sitemap: false

@@ -4,7 +4,7 @@
   const key = 'architects-palette.paper-turn';
   const root = document.documentElement;
   let layer, timer, frame;
-  let snapshotModule, sound;
+  let snapshotModule, sound, fallingGlass;
   let muted = false;
   try { muted = localStorage.getItem('practice-sounds-muted') === 'true'; } catch {}
 
@@ -23,7 +23,8 @@
   function prepare() {
     const digital = document.body.classList.contains('digital');
     if (!sound && !muted) {
-      sound = new Audio(new URL(digital ? 'paper-turn.wav' : 'paper-flutter.wav', grainURL));
+      // Edited CC0 recordings: freesound.org/s/749880/ (page), freesound.org/s/738633/ (glass).
+      sound = new Audio(new URL(digital ? 'book-page-turn.wav' : 'glass-tiles-lift.wav', grainURL));
       sound.preload = 'auto';
     }
     if (!digital && !snapshotModule && !motion.matches) {
@@ -39,6 +40,8 @@
   function reset() {
     clearTimeout(timer);
     cancelAnimationFrame(frame);
+    fallingGlass?.pause();
+    fallingGlass = null;
     layer?.remove();
     layer = null;
     delete root.dataset.paperCover;
@@ -170,6 +173,10 @@
   if (!motion.matches && arrival?.path === location.pathname &&
       Date.now() - arrival.time < 30000 && ['falling','fading'].includes(arrival.effect)) {
     root.dataset.paperCover = '';
+    if (arrival.effect === 'falling' && !muted) {
+      fallingGlass = new Audio(new URL('glass-tiles-fall.wav', grainURL));
+      fallingGlass.preload = 'auto';
+    }
     const hasImage = arrival.effect === 'falling' && arrival.image?.startsWith('data:image/jpeg;base64,');
     if (hasImage) {
       root.dataset.pageImage = '';
@@ -180,7 +187,10 @@
       document.removeEventListener('readystatechange', reveal);
       frame = requestAnimationFrame(() => {
         if (motion.matches) { reset(); return; }
-        if (arrival.effect === 'falling') tiles(hasImage);
+        if (arrival.effect === 'falling') {
+          tiles(hasImage);
+          if (!muted) fallingGlass?.play().catch(() => {});
+        }
         else { overlay('fading'); timer = setTimeout(reset, 790); }
         delete root.dataset.paperCover;
       });
@@ -192,7 +202,10 @@
   document.addEventListener('click', event => {
     if (event.target.closest?.('.practice-sound')) {
       muted = !muted;
-      if (muted) sound?.pause();
+      if (muted) {
+        sound?.pause();
+        fallingGlass?.pause();
+      }
       try { localStorage.setItem('practice-sounds-muted', String(muted)); } catch {}
       updateSoundButton();
       return;

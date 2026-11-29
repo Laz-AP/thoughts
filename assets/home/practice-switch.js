@@ -10,9 +10,9 @@
 
   function prepare() {
     const digital = document.body.classList.contains('digital');
-    if (!sound && !muted) {
+    if (digital && !sound && !muted) {
       // Page turn adapted from the CC0 recording at freesound.org/s/749880/.
-      sound = new Audio(new URL(digital ? 'book-page-turn.wav' : 'digital-dial.wav', grainURL));
+      sound = new Audio(new URL('book-page-turn.wav', grainURL));
       sound.preload = 'auto';
     }
     if (!digital && !snapshotModule && !motion.matches) {
@@ -28,15 +28,16 @@
   function reset() {
     clearTimeout(timer);
     cancelAnimationFrame(frame);
-    connectionSound?.pause();
-    connectionSound = null;
     layer?.remove();
     layer = null;
     delete root.dataset.paperCover;
     delete root.dataset.pageImage;
     root.style.removeProperty('--page-image');
   }
-  window.addEventListener('pagehide', reset);
+  window.addEventListener('pagehide', () => {
+    connectionSound?.pause();
+    reset();
+  });
 
   function overlay(effect) {
     layer = document.createElement('div');
@@ -162,7 +163,8 @@
       Date.now() - arrival.time < 30000 && ['falling','fading'].includes(arrival.effect)) {
     root.dataset.paperCover = '';
     if (arrival.effect === 'falling' && !muted) {
-      connectionSound = new Audio(new URL('digital-connect.wav', grainURL));
+      // Three seconds from William Termini's public-domain Dial up modem noises.ogg.
+      connectionSound = new Audio(new URL('modem-handshake.wav', grainURL));
       connectionSound.preload = 'auto';
     }
     const hasImage = arrival.effect === 'falling' && arrival.image?.startsWith('data:image/jpeg;base64,');
@@ -196,6 +198,7 @@
     const returning = document.body.classList.contains('digital');
     prepare();
     if (sound && !muted) {
+      connectionSound?.pause();
       sound.currentTime = 0;
       sound.play().catch(() => {});
     }

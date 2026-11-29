@@ -16,9 +16,9 @@
   <a class="home" href="https://laz-ap.github.io/thoughts/home-draft">Architect's Palette</a>
   <div class="toggle" role="group" aria-label="View"><button id="bMap" aria-pressed="true">Map</button><button id="bList" aria-pressed="false">List</button></div>
 </header>
-<nav id="regions" aria-label="Jump to area"></nav>
+{% include map-filters.html %}
 <main id="main">
-  <div id="map" aria-label="Map of Chicago buildings"></div>
+  <div id="map" aria-label="Map of video essays and architectural projects"></div>
   <div class="legend" id="legend"></div>
   <div id="list"></div>
   <section class="card" id="card" aria-live="polite"></section>
@@ -26,7 +26,7 @@
 <noscript><div class="noscript">The interactive map needs JavaScript. Read the stories on the <a href="https://laz-ap.github.io/thoughts/posts">posts page</a>.</div></noscript>
 <script>
   window.AP_ROOT = "https://laz-ap.github.io/thoughts";
-  window.AP_BUILDINGS = {{ site.data.buildings | jsonify }};
+  window.AP_BUILDINGS = {{ site.data.buildings | concat: site.data.projects | jsonify }};
 </script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="https://laz-ap.github.io/thoughts/assets/map/map.js"></script>

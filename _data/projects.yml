@@ -1,0 +1,105 @@
+- id: hotel-del-coronado
+  name: Hotel del Coronado
+  city: Coronado
+  region: Coronado, California
+  kind: project
+  story: LEO A DALY · Designer
+  summary: Construction documents, model-room design, and public-area interiors for the historic hotel on Coronado Island.
+  sketch: Projects/hotel-del-coronado.jpg
+  image_alt: Public-area interior from the Hotel del Coronado portfolio study
+  lat: 32.68075
+  lng: -117.17877
+- id: west-la-va
+  name: West Los Angeles VA Patient Tower
+  city: Los Angeles
+  region: Los Angeles, California
+  kind: project
+  story: LEO A DALY · Designer
+  summary: Exterior design for the patient tower, including shading studies, parametric modeling, and animated walkthroughs.
+  location_note: West Los Angeles VA Medical Center campus
+  sketch: Projects/west-la-va.jpg
+  image_alt: Exterior design study for the West Los Angeles VA Patient Tower
+  lat: 34.05243
+  lng: -118.45846
+  zoom: 14
+- id: saint-francis
+  name: Saint Francis Patient Tower
+  city: Muskogee
+  region: Muskogee, Oklahoma
+  kind: project
+  story: LEO A DALY · Lead designer
+  summary: I led the patient tower design shown in my portfolio for Saint Francis Hospital Muskogee.
+  location_note: Saint Francis Hospital Muskogee campus
+  sketch: Projects/saint-francis.jpg
+  image_alt: Exterior rendering of the Saint Francis Patient Tower design
+  lat: 35.75249
+  lng: -95.40616
+  zoom: 14
+- id: mammee-bay
+  name: Jamaica Luxury Resort Master Plan
+  city: Mammee Bay
+  region: Mammee Bay, Jamaica
+  kind: project
+  story: LEO A DALY · Designer and project architect
+  summary: Resort planning, design coordination, and documentation for a Caribbean beachfront site. My portfolio studies the overall resort layout and its individual venues.
+  location_note: Approximate location in the Mammee Bay area
+  sketch: Projects/mammee-bay.jpg
+  image_alt: Open-air venue design from the Jamaica resort study
+  lat: 18.42688
+  lng: -77.15734
+  zoom: 12
+- id: aurora-anguilla
+  name: Aurora Anguilla Resort & Golf Club
+  city: Rendezvous Bay
+  region: Rendezvous Bay, Anguilla
+  kind: project
+  story: LEO A DALY
+  summary: Hospitality design work with LEO A DALY on the resort at Rendezvous Bay.
+  location_note: Resort location
+  lat: 18.17791
+  lng: -63.11670
+  zoom: 14
+  project_url: https://leoadaly.com/project/aurora-anguilla-resort-golf-club
+- id: ryan-field
+  name: Ryan Field
+  city: Evanston
+  region: Evanston, Illinois
+  kind: project
+  story: Perkins&Will
+  summary: My work with Perkins&Will on Northwestern University’s football stadium on Central Street.
+  lat: 42.06538
+  lng: -87.69249
+  project_url: https://www.northwestern.edu/facilities/_projects/ryan-field-redevelopment.html
+- id: huntley-mob3
+  name: Northwestern Medicine Huntley Medical Office Building 3
+  city: Huntley
+  region: Huntley, Illinois
+  kind: project
+  story: Perkins&Will
+  summary: Outpatient specialty care at 10390 Haligus Road on the Northwestern Medicine Huntley Hospital campus.
+  lat: 42.1781
+  lng: -88.3996
+  project_url: https://www.nm.org/locations/medical-office-building-3
+- id: corinthia-riyadh
+  name: Corinthia Riyadh
+  city: Diriyah
+  region: Diriyah, Saudi Arabia
+  kind: project
+  story: Perkins&Will and PYR
+  summary: I worked with Perkins&Will and PYR on the Corinthia hospitality project in Diriyah, northwest of Riyadh.
+  location_note: Approximate location in the Diriyah district
+  lat: 24.735
+  lng: 46.575
+  zoom: 12
+  project_url: https://www.corinthia.com/en-gb/riyadh/
+- id: reliance-jamnagar
+  name: Reliance Factory Master Plan
+  city: Jamnagar
+  region: Jamnagar, India
+  kind: project
+  story: Industrial planning and architecture
+  summary: My work on Reliance’s Jamnagar factory included the master plan, firehouse, medical center, control building, and factory entrances.
+  location_note: City-level location for the overall project
+  lat: 22.46848
+  lng: 70.05729
+  zoom: 11

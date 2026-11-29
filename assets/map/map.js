@@ -3,8 +3,9 @@ const card=$('card'), main=$('main');
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function open(b){
   card.innerHTML=`<button class="x" aria-label="Close card">×</button><h2>${esc(b.name)}</h2><small>${esc(b.story)}</small>
-  <p>${esc(b.summary)}</p>${b.sketch?`<img class="main" id="mainImg" src="${IMG(b.sketch)}" alt="Sketch of ${esc(b.name)}">`:''}
-  ${b.thumbs.length>1?`<div class="thumbs">${b.thumbs.map(t=>`<img src="${IMG(t)}" alt="" data-src="${IMG(t)}">`).join('')}</div>`:''}
+  <p>${esc(b.summary)}</p>${b.location_note?`<p class="map-location-note">${esc(b.location_note)}</p>`:''}${b.sketch?`<img class="main" id="mainImg" src="${IMG(b.sketch)}" alt="${esc(b.image_alt||b.name)}">`:''}
+  ${b.thumbs?.length>1?`<div class="thumbs">${b.thumbs.map(t=>`<img src="${IMG(t)}" alt="" data-src="${IMG(t)}">`).join('')}</div>`:''}
+  ${b.project_url?`<a class="btn s" href="${LINK(b.project_url)}" target="_blank" rel="noopener">Project information</a>`:''}
   ${b.video?`<a class="btn p" href="${LINK(b.video)}" target="_blank" rel="noopener">Watch the episode</a>`:''}
   ${b.post?`<a class="btn s" href="${LINK(b.post)}" target="_blank" rel="noopener">Read the write-up</a>`:''}`;
   card.classList.add('open');main.classList.add('has-card');
@@ -12,33 +13,54 @@ function open(b){
   card.querySelectorAll('.thumbs img').forEach(i=>i.onclick=()=>$('mainImg').src=i.dataset.src);
   card.querySelector('.x').focus({preventScroll:true});
 }
-const regions=[...new Set(B.map(b=>b.region||'Other'))];
-$('list').innerHTML=regions.map(r=>`<div class="rh">${esc(r)}</div>`+B.filter(b=>(b.region||'Other')===r).map(b=>`<button class="item" data-id="${b.id}">${b.sketch?`<img src="${IMG(b.sketch)}" alt="">`:`<span class="item-ph"></span>`}<span><b>${esc(b.name)}</b><br><small>${esc(b.story)}</small><br>${esc(b.summary)}</span></button>`).join('')).join('');
-$('list').querySelectorAll('.item').forEach(e=>e.onclick=()=>{const b=B.find(x=>x.id===e.dataset.id);view(false);open(b);goTo(b)});
-
-(function(){
-  const L={video:['Video made',''],project:['Built project','k'],site:['Site only','s']};
-  const kinds=[...new Set(B.map(b=>b.kind))].filter(k=>L[k]);
-  const el=$('legend');
-  if(el)el.innerHTML=kinds.map(k=>`<i class="${L[k][1]}"></i>${L[k][0]}`).join(' &nbsp; ')+(kinds.length?' &nbsp; ':'')+'<i class="o"></i>Other';
-  const rg=$('regions');
-  if(rg&&regions.length<2)rg.style.display='none';
-})();
 let map=null;
-function goTo(b){if(map)map.flyTo({center:[b.lng,b.lat],zoom:17,duration:RM?0:900})}
-function fitTo(list){
-  if(!map)return;
-  if(list.length===1)return goTo(list[0]);
-  const bd=new maplibregl.LngLatBounds();list.forEach(x=>bd.extend([x.lng,x.lat]));
-  map.fitBounds(bd,{padding:{top:60,bottom:60,left:60,right:60},maxZoom:16.5,duration:RM?0:900});
+let kind='all';
+let visible=B;
+let updateMap=()=>{};
+const locationSelect=$('map-location');
+function goTo(b){
+  if(map)map.flyTo({center:[b.lng,b.lat],zoom:b.zoom??(b.kind==='project'?15:17),duration:RM?0:750});
 }
-const chips=['All',...regions];
-$('regions').innerHTML=chips.map((r,i)=>`<button aria-pressed="${i===0}" data-r="${esc(r)}">${esc(r)}</button>`).join('');
-$('regions').querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
-  $('regions').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===btn));
-  view(false);closeCard();
-  fitTo(btn.dataset.r==='All'?B:B.filter(x=>(x.region||'Other')===btn.dataset.r));
+function boundsFor(items){
+  const bounds=new maplibregl.LngLatBounds();
+  items.forEach(b=>bounds.extend([b.lng,b.lat]));
+  return bounds;
+}
+function fitTo(items,duration=RM?0:650){
+  if(!map||!items.length)return;
+  if(items.length===1){goTo(items[0]);return}
+  map.fitBounds(boundsFor(items),{padding:48,maxZoom:14.6,duration});
+}
+function refresh(){
+  const matching=B.filter(b=>kind==='all'||b.kind===kind);
+  const regions=[...new Set(matching.map(b=>b.region))].sort();
+  const selected=locationSelect.value;
+  locationSelect.replaceChildren(new Option('All locations',''),...regions.map(r=>new Option(r,r)));
+  locationSelect.value=regions.includes(selected)?selected:'';
+  visible=matching.filter(b=>!locationSelect.value||b.region===locationSelect.value);
+  const groups=[...new Set(visible.map(b=>b.region))];
+  $('list').innerHTML=groups.map(r=>`<div class="rh">${esc(r)}</div>`+visible.filter(b=>b.region===r).map(b=>`<button class="item" data-id="${b.id}">${b.sketch?`<img src="${IMG(b.sketch)}" alt="">`:`<span class="item-ph ${b.kind}"></span>`}<span><b>${esc(b.name)}</b><br><small>${esc(b.story)}</small><br>${esc(b.summary)}</span></button>`).join('')).join('');
+  const kinds=new Set(visible.map(b=>b.kind));
+  $('legend').innerHTML=[['video','','Video essay'],['project','k','Project'],['site','s','Site']].filter(([k])=>kinds.has(k)).map(([,c,label])=>`<i class="${c}"></i>${label}`).join(' &nbsp; ');
+  closeCard();
+  updateMap();
+  fitTo(visible);
+}
+$('list').addEventListener('click',event=>{
+  const item=event.target.closest('[data-id]');
+  if(!item)return;
+  const building=visible.find(b=>b.id===item.dataset.id);
+  view(!map);goTo(building);open(building);
 });
+const buttons=document.querySelectorAll('.map-kinds button');
+buttons.forEach(btn=>btn.onclick=()=>{
+  kind=btn.dataset.kind;
+  buttons.forEach(b=>b.setAttribute('aria-pressed',b===btn));
+  locationSelect.value='';
+  refresh();
+});
+locationSelect.onchange=refresh;
+refresh();
 function view(l){main.classList.toggle('list',l);$('bList').setAttribute('aria-pressed',l);$('bMap').setAttribute('aria-pressed',!l)}
 $('bMap').onclick=()=>view(false);$('bList').onclick=()=>view(true);
 function closeCard(){card.classList.remove('open');main.classList.remove('has-card')}
@@ -68,18 +90,14 @@ try{
   });
   const cityMarkers=[];
   cities.forEach((projects,city)=>{
-    const area=new maplibregl.LngLatBounds();
-    projects.forEach(b=>area.extend([b.lng,b.lat]));
-    const label=city+' · '+projects.length+(projects.length===1?' project':' projects');
-    cityMarkers.push(marker(label,'city',area.getCenter(),()=>{
-      closeCard();
-      const camera=map.cameraForBounds(area,{padding:60,maxZoom:14.6});
-      map.easeTo({center:area.getCenter(),zoom:Math.max(cityZoom,camera?.zoom??cityZoom),duration:RM?0:650});
-    }));
+    // A single project keeps its own marker at every zoom, including area-level projects.
+    if(projects.length===1)return;
+    const area=boundsFor(projects);
+    const group={projects,active:projects};
+    group.el=marker(city,'city',area.getCenter(),()=>fitTo(group.active));
+    cityMarkers.push(group);
   });
-  // Show all buildings on first view (Evanston is far north of the Loop).
-  const bounds=new maplibregl.LngLatBounds();B.forEach(b=>bounds.extend([b.lng,b.lat]));
-  map.fitBounds(bounds,{padding:{top:60,bottom:60,left:60,right:60},maxZoom:14.6,duration:0});
+  fitTo(visible,0);
 
   // Pick the map's own building shape for a point: prefer the polygon that contains it,
   // then stitch back together pieces that were cut apart at map-tile edges.
@@ -126,17 +144,38 @@ try{
   }
   function syncDots(){
     const z=map.getZoom();
-    cityMarkers.forEach(el=>el.hidden=z>=cityZoom);
-    B.forEach(b=>pins[b.id].hidden=z<cityZoom||(outlined[b.id]&&z>=outlineZoom));
-  }
-  function syncOutlines(){
+    const clustered=new Set();
+    cityMarkers.forEach(group=>{
+      const show=z<cityZoom&&group.active.length>1;
+      group.el.hidden=!show;
+      if(show)group.active.forEach(b=>clustered.add(b.id));
+    });
     B.forEach(b=>{
+      pins[b.id].hidden=!visible.includes(b)||clustered.has(b.id)||Boolean(outlined[b.id]&&z>=outlineZoom);
+    });
+  }
+  updateMap=()=>{
+    cityMarkers.forEach(group=>{
+      group.active=group.projects.filter(b=>visible.includes(b));
+      const label=group.projects[0].city+' · '+group.active.length+' works';
+      group.el.title=label;
+      group.el.setAttribute('aria-label',label);
+      group.el.classList.toggle('project',group.active.length>0&&group.active.every(b=>b.kind==='project'));
+    });
+    B.filter(b=>outlined[b.id]).forEach(b=>{
+      const visibility=visible.includes(b)?'visible':'none';
+      for(const suffix of ['-f','-l'])map.setLayoutProperty('o-'+b.id+suffix,'visibility',visibility);
+    });
+    syncDots();
+  };
+  function syncOutlines(){
+    visible.forEach(b=>{
       if(!outlined[b.id]){
         if(b.footprint){
           const geometry=Array.isArray(b.footprint)?{type:'Polygon',coordinates:b.footprint}:b.footprint;
           addOutline(b,geometry);
         }
-        else if(map.getZoom()>=outlineZoom){
+        else if(b.kind!=='project'&&map.getZoom()>=outlineZoom){
           // Use the map's own building shape if it is loaded at this spot.
           const g=pickBuilding(b);
           if(g) addOutline(b,g);
@@ -145,10 +184,10 @@ try{
     });
     syncDots();
   }
-  syncDots();
+  updateMap();
   map.on('zoom',syncDots);
   map.on('load',syncOutlines);
   map.on('idle',syncOutlines);
-  map.on('error',e=>{ if(!map.loaded()) view(true) });
+  map.on('error',e=>{ if(!map.getStyle()&&!e.tile) view(true) });
 }catch(e){view(true)}
 if(typeof maplibregl==='undefined') view(true);

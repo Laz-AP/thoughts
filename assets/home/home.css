@@ -24,7 +24,7 @@ section[id]{scroll-margin-top:84px}
 .map-hero .card h2{margin-top:0}
 .map-hero #list{z-index:3}
 .fullmap{display:none}
-#regions{padding:0 0 12px;border:0;background:none}
+.home .map-filters{padding:0 0 12px;border:0;background:none}
 /* sections */
 .episode{display:flex;flex-wrap:wrap;gap:32px}
 .video{flex:1 1 560px;min-width:0;aspect-ratio:16/9;background:#000;position:relative}

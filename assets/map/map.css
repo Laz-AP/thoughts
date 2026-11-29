@@ -6,9 +6,13 @@ header b{font-size:18px}
 .toggle{display:flex;border:1px solid var(--ink)}
 .toggle button{font:500 14px inherit;font-family:inherit;min-height:44px;padding:0 16px;border:0;background:#fff;color:var(--ink);cursor:pointer}
 .toggle button[aria-pressed=true]{background:var(--ink);color:#fff}
-#regions{display:flex;gap:8px;overflow-x:auto;padding:8px 16px;background:#fff;border-bottom:1px solid var(--line)}
-#regions button{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--ink);background:#fff;font:500 14px inherit;font-family:inherit;cursor:pointer}
-#regions button[aria-pressed=true]{background:var(--ink);color:#fff}
+.map-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:8px 16px;background:#fff;border-bottom:1px solid var(--line)}
+.map-kinds{display:flex;flex-wrap:wrap;gap:4px}
+.map-kinds button,.map-filters select{min-height:44px;padding:0 12px;font:inherit;font-size:14px;color:var(--ink);background:white;border:1px solid var(--ink);cursor:pointer}
+.map-kinds button[aria-pressed=true]{background:var(--ink);color:white}
+.map-filters select{max-width:100%}
+.map-location-note{font-size:14px;color:var(--mute)}
+.item-ph.project{align-self:center;border:0;border-radius:50%;width:12px;height:12px;margin:0 30px;background:var(--ink)}
 .rh{font:500 12px 'DM Mono',monospace;color:var(--mute);text-transform:uppercase;margin:14px 0 8px}
 #main{position:relative;height:calc(100vh - 114px);height:calc(100dvh - 114px)}
 #map{position:absolute;inset:0}

@@ -1,4 +1,4 @@
-{% if paginator.page > 1 %}<meta http-equiv="refresh" content="0;url={{ '/' | relative_url }}#posts"><a href="{{ '/' | relative_url }}#posts">All posts</a>{% else %}
+{% if paginator.page > 1 %}<meta http-equiv="refresh" content="0;url={{ '/' | relative_url }}#posts"><a href="{{ '/' | relative_url }}#posts">All articles</a>{% else %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <link rel="stylesheet" href="https://laz-ap.github.io/thoughts/assets/map/map.css?v=3">
-<link rel="stylesheet" href="https://laz-ap.github.io/thoughts/assets/home/home.css?v=5">
+<link rel="stylesheet" href="https://laz-ap.github.io/thoughts/assets/home/home.css?v=6">
 </head>
 <body class="home">
 {% assign root = "https://laz-ap.github.io/thoughts" %}
@@ -42,17 +42,21 @@
 </section>
 
 <section id="sketches" class="wrap">
-  <h2>Walk + Sketch</h2>
-  <div class="sketch-grid">
-    {% for s in site.data.home.sketches %}
-    <a href="https://www.instagram.com/laszlo_architectpalette/" class="sk"><img src="{{ img }}{{ s.img }}" alt="Sketch: {{ s.label }}" loading="lazy"><span>{{ s.label }}</span></a>
-    {% endfor %}
+  <div class="sketch-intro">
+    <h2>Walk + Sketch</h2>
+    <p><a href="https://www.instagram.com/laszlo_architectpalette/">@laszlo_architectpalette on Instagram</a></p>
+    <a href="https://www.youtube.com/@ArchitectsPalette">Watch on YouTube</a>
   </div>
-  <p><a href="https://www.instagram.com/laszlo_architectpalette/">More on Instagram</a> · <a href="https://www.youtube.com/@ArchitectsPalette">and YouTube</a></p>
+  <div class="sketch-feed">
+    <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/laszlo_architectpalette/" data-instgrm-version="14">
+      <a href="https://www.instagram.com/laszlo_architectpalette/">View recent sketches on Instagram</a>
+    </blockquote>
+    <script async src="https://www.instagram.com/embed.js"></script>
+  </div>
 </section>
 
 <section id="posts" class="wrap">
-  <h2 id="practice">All posts</h2>
+  <h2 id="practice">All articles</h2>
   {% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
   <div class="archive">{% for year in years %}
     <div class="archive-year"><h3>{{ year.name }}</h3><ul>
@@ -71,14 +75,6 @@
       <div><p>{{ site.data.home.about.text }}</p>
         <details><summary>More about me</summary>{% capture biography %}{% include about-bio.md %}{% endcapture %}{{ biography | markdownify }}</details>
         <a href="https://issuu.com/andrasi_design/docs/architects_palette_portfolio_summer24">View my portfolio</a></div>
-    </div>
-    <div class="about-drawings">
-      {% for drawing in site.data.home.about.drawings %}
-      <a href="{{ drawing.post | relative_url }}">
-        <img src="{{ img }}{{ drawing.img }}" alt="" width="{{ drawing.width }}" height="{{ drawing.height }}" loading="lazy">
-        <span>{{ drawing.title }}</span>
-      </a>
-      {% endfor %}
     </div>
   </div>
   <div id="commissions">

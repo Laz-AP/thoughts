@@ -52,16 +52,27 @@ figcaption{margin-top:6px;font-size:13px}
 .site nav{align-items:center}
 header.site nav .practice-switch{color:var(--coral);font-style:italic;font-weight:500;white-space:nowrap}
 header.site nav .practice-switch:hover,header.site nav .practice-switch:focus-visible{text-decoration:underline;text-underline-offset:4px}
-.practice-preview{position:fixed;inset:0;width:100%;height:100%;border:0;pointer-events:none;visibility:hidden}
-html[data-sheet]{background:#101519;overflow:clip}
-html[data-sheet] .practice-preview{visibility:visible}
-html[data-sheet="tiles"] body{position:relative;z-index:1;filter:url(#falling-page-tiles)}
-html[data-sheet="tiles"] .practice-preview{z-index:0}
-html[data-sheet="flip"] .practice-preview{z-index:10000;transform-origin:left center;animation:flip-paper .95s cubic-bezier(.22,.7,.24,1) both}
-@keyframes flip-paper{
-  from{transform:perspective(1800px) rotateY(89.7deg);filter:brightness(.67)}
-  to{transform:perspective(1800px) rotateY(0);filter:brightness(1)}
+/* Carry the same sheet across the navigation, before the destination's first paint. */
+html[data-paper-cover]::before,.practice-paper,.paper-tile{background:#faf9f5 url("paper-grain.svg") repeat}
+html[data-paper-cover]::before,.practice-paper{position:fixed;inset:0;z-index:10000;pointer-events:none}
+html[data-paper-cover]::before{content:""}
+.practice-paper{overflow:hidden}
+.practice-paper.cover-in{animation:cover-in .22s ease-out both}
+.practice-paper.turning,.practice-paper.falling{background:transparent}
+.practice-paper canvas{display:block;width:100%;height:100%}
+.practice-paper.falling,.paper-row{display:flex}
+.practice-paper.falling{flex-direction:column}
+.paper-row{min-height:0}
+.paper-tile{min-width:0;transform-origin:55% 10%;animation:fall-paper .82s cubic-bezier(.4,.03,.85,.46) var(--delay) both}
+.practice-paper.fading{animation:paper-dissolve .65s .12s ease-in-out both}
+@keyframes cover-in{from{opacity:0}to{opacity:1}}
+@keyframes paper-dissolve{to{opacity:0}}
+@keyframes fall-paper{
+  0%{transform:none;box-shadow:inset 0 0 0 .5px #766b592b}
+  15%{box-shadow:inset 0 0 0 .5px #766b593d,0 4px 8px #0002}
+  100%{transform:translate3d(var(--drift),115vh,0) rotate(var(--angle))}
 }
+@media(prefers-reduced-motion:reduce){html[data-paper-cover]::before,.practice-paper{display:none}}
 .full-map-page .map-filters{padding:8px 16px}
 .archive{border-top:1px solid var(--ink)}
 .archive-year{display:grid;grid-template-columns:5rem 1fr;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}

@@ -27,7 +27,7 @@
       sound.preload = 'auto';
     }
     if (!digital && !snapshotModule && !motion.matches) {
-      snapshotModule = import(new URL('page-snapshot.js', grainURL)).catch(() => null);
+      snapshotModule = import(new URL('page-snapshot.js?v=2', grainURL)).catch(() => null);
     }
   }
   for (const name of ['focusin', 'pointerover', 'pointerdown']) {
@@ -220,7 +220,7 @@
     else {
       const sheet = overlay('capturing');
       const capture = snapshotModule.then(module => module?.captureViewport()).catch(() => null);
-      const deadline = new Promise(resolve => { timer = setTimeout(resolve, 1800, null); });
+      const deadline = new Promise(resolve => { timer = setTimeout(resolve, 2400, null); });
       Promise.all([Promise.race([capture, deadline]), new Promise(resolve => setTimeout(resolve, 420))])
         .then(([image]) => { if (layer === sheet) navigate(image); });
     }

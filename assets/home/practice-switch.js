@@ -8,18 +8,6 @@
   let muted = false;
   try { muted = localStorage.getItem('practice-sounds-muted') === 'true'; } catch {}
 
-  function updateSoundButton() {
-    const button = document.querySelector('.practice-sound');
-    if (!button) return;
-    button.hidden = false;
-    button.setAttribute('aria-pressed', String(!muted));
-    button.title = muted ? 'Enable transition sounds' : 'Mute transition sounds';
-  }
-  document.addEventListener('DOMContentLoaded', updateSoundButton, {once: true});
-  window.addEventListener('pageshow', () => {
-    try { muted = localStorage.getItem('practice-sounds-muted') === 'true'; } catch {}
-    updateSoundButton();
-  });
   function prepare() {
     const digital = document.body.classList.contains('digital');
     if (!sound && !muted) {
@@ -200,16 +188,6 @@
   }
 
   document.addEventListener('click', event => {
-    if (event.target.closest?.('.practice-sound')) {
-      muted = !muted;
-      if (muted) {
-        sound?.pause();
-        fallingGlass?.pause();
-      }
-      try { localStorage.setItem('practice-sounds-muted', String(muted)); } catch {}
-      updateSoundButton();
-      return;
-    }
     const link = event.target.closest?.('a.practice-switch');
     if (!link || motion.matches || event.defaultPrevented || event.button !== 0 ||
         event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;

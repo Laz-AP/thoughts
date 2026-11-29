@@ -50,10 +50,8 @@ figcaption{margin-top:6px;font-size:13px}
   .ep-title{font-size:22px}
 }
 .site nav{align-items:center}
-.practice-controls{display:inline-flex;align-items:center;gap:4px}
-.practice-sound{display:grid;place-items:center;width:32px;height:36px;color:inherit;background:none;border:0;border-radius:3px;cursor:pointer}
-.practice-sound:hover,.practice-sound:focus-visible{background:#8882}
-.practice-sound[hidden],.practice-sound[aria-pressed="true"] .sound-muted,.practice-sound[aria-pressed="false"] .sound-waves{display:none}
+.practice-links{display:inline-flex;align-items:center;column-gap:inherit}
+@media(max-width:390px){.practice-links{column-gap:clamp(4px,2vw,8px)}}
 header.site nav .practice-switch{color:var(--coral);font-style:italic;font-weight:500;white-space:nowrap}
 header.site nav .practice-switch:hover,header.site nav .practice-switch:focus-visible{text-decoration:underline;text-underline-offset:4px}
 /* Carry the same sheet across the navigation, before the destination's first paint. */

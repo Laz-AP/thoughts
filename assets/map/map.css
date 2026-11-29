@@ -12,16 +12,7 @@ header b{font-size:18px}
 .map-kinds button[aria-pressed=true]{background:var(--ink);color:white}
 .map-filters select{max-width:100%}
 .map-location-note{font-size:14px;color:var(--mute)}
-.item-ph.project{align-self:center;border:0;border-radius:50%;width:12px;height:12px;margin:0 30px;background:var(--ink)}
-.rh{font:500 12px 'DM Mono',monospace;color:var(--mute);text-transform:uppercase;margin:14px 0 8px}
-#main{position:relative;height:calc(100vh - 114px);height:calc(100dvh - 114px)}
-#map{position:absolute;inset:0}
-#list{display:none;position:absolute;inset:0;overflow:auto;padding:16px;background:var(--bg)}
-#main.list #list{display:block}#main.list #map{visibility:hidden}
-.item{display:flex;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--ink);padding:10px;margin-bottom:10px;cursor:pointer;font:inherit}
-.item img{width:72px;height:72px;object-fit:cover;border:1px solid var(--line)}
-.item-ph{width:72px;height:72px;flex:none;background:var(--line);border:1px solid var(--line)}
-.item small,.card small{font-family:'DM Mono',monospace;color:var(--mute);font-size:12px}
+.card small{font:12px "DM Mono",monospace;color:var(--mute)}
 .pin{width:36px;height:36px;display:grid;place-items:center;appearance:none;-webkit-appearance:none;background:transparent;border:0;border-radius:50%;box-shadow:none;cursor:pointer;padding:0}
 .pin[hidden]{display:none}
 .pin::after{content:'';width:13px;height:13px;box-sizing:border-box;background:var(--coral);border:0;border-radius:50%}
@@ -58,3 +49,40 @@ header a.home{color:var(--ink);text-decoration:none;font-weight:700;font-size:18
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
 .legend i.o{background:#d9d6cf;border:1px solid #9a968d}
+/* Project index and map share a single viewport. */
+.project-map{display:grid;grid-template-columns:clamp(182px,24%,260px) minmax(0,1fr);height:clamp(450px,65vh,660px);border:1px solid var(--ink);position:relative;background:white}
+.map-panel{position:relative;min-width:0;min-height:0}
+#map{position:absolute;inset:0}
+.city-index{padding:15px;overflow:auto;border-right:1px solid var(--line);background:#fff;overscroll-behavior:contain}
+.city-index h2,.wrap .city-index h2{font-size:17px;margin:0 0 4px}
+.index-key{font-size:12px;color:var(--mute);margin-bottom:16px}
+.index-key i,.index-work i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--coral);flex:none}
+.index-key i{margin-right:4px}
+.index-key .k,.index-work .dot-project{background:var(--ink)}
+.city-group{border-top:1px solid var(--line);padding:9px 0}
+.city-group h3{font-size:15px;margin:0 0 3px}
+.index-work{display:flex;align-items:baseline;gap:8px;padding:6px 4px;border:0;background:transparent;color:var(--ink);width:100%;font:inherit;font-size:14px;line-height:1.35;text-align:left;cursor:pointer}
+.index-work:hover,.index-work[aria-current]{background:var(--bg)}
+.index-work[aria-current]{font-weight:700}
+.index-switch{display:none}
+.map-filters .map-expand{margin-left:auto;color:inherit;font-size:14px}
+.map-panel .card{left:auto;right:12px;top:auto;bottom:12px;width:min(315px,calc(100% - 24px));max-height:44%;border-radius:0}
+.card h2{padding-right:25px;font-size:19px}
+.full-map-page{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.full-map-page .project-map{flex:1;min-height:410px}
+.full-map-page .city-index{position:absolute;inset:0 auto 0 0;width:clamp(182px,24%,260px)}
+.full-map-page .map-panel{grid-column:2}
+@media(max-width:650px){
+  .project-map{display:block;height: min(62vh,460px);min-height:310px}
+  .map-panel{height:100%}
+  .city-index,.full-map-page .city-index{display:none;position:absolute;inset:0;width:100%;z-index:2}
+  .index-open .city-index{display:block}
+  .index-open .map-panel{visibility:hidden}
+  .index-switch{display:block;border:1px solid var(--ink);background:white;color:var(--ink);min-height:44px;font:inherit;font-size:14px;cursor:pointer}
+  .full-map-page .project-map{flex:auto}
+  .full-map-page .map-panel{position:absolute;inset:0}
+  .map-filters{gap:6px;flex-wrap:wrap}
+  .map-filters select{flex:1 1 135px;width:0}
+  .map-filters .map-expand{margin:0}
+  .index-work{min-height:40px}
+}

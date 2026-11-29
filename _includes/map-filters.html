@@ -4,5 +4,7 @@
     <button type="button" data-kind="video" aria-pressed="false">Video Essays</button>
     <button type="button" data-kind="project" aria-pressed="false">Projects</button>
   </div>
+  <button class="index-switch" id="index-switch" type="button" aria-expanded="false" aria-controls="list">Work by city</button>
   <select id="map-location" aria-label="Filter by location"><option value="">All locations</option></select>
+  {% if page.layout != 'map' %}<a class="map-expand" href="{{ '/map-draft' | relative_url }}">Full map</a>{% endif %}
 </div>

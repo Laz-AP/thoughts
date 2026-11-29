@@ -1,3 +1,4 @@
+{% if paginator.page > 1 %}<meta http-equiv="refresh" content="0;url={{ '/' | relative_url }}#posts"><a href="{{ '/' | relative_url }}#posts">All posts</a>{% else %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,34 +7,21 @@
 {% if page.noindex %}<meta name="robots" content="noindex,nofollow">{% endif %}
 <title>{% if page.noindex %}{{ page.title }} | {% endif %}{{ site.title }}</title>
 <meta name="description" content="{{ site.description }}">
+<link rel="canonical" href="{{ '/' | absolute_url }}">
 <link rel="icon" href="https://laz-ap.github.io/thoughts/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-<link rel="stylesheet" href="https://laz-ap.github.io/thoughts/assets/map/map.css?v=2">
-<link rel="stylesheet" href="https://laz-ap.github.io/thoughts/assets/home/home.css?v=2">
+<link rel="stylesheet" href="https://laz-ap.github.io/thoughts/assets/map/map.css?v=3">
+<link rel="stylesheet" href="https://laz-ap.github.io/thoughts/assets/home/home.css?v=3">
 </head>
 <body class="home">
 {% assign root = "https://laz-ap.github.io/thoughts" %}
 {% assign img = root | append: "/assets/img/" %}
-<header class="site">
-  <a class="brand" href="{{ root }}/home-draft">Architect's Palette<span>Laszlo Andrasi</span></a>
-  <nav aria-label="Sections">
-    <a href="#map-section">Works</a><a href="#episodes">Episodes</a><a href="#sketches">Sketches</a><a href="#practice">Practice</a><a href="#about">About</a><a href="#commissions">Commissions</a>
-  </nav>
-</header>
+{% include header.html %}
 
 <section id="map-section" class="wrap first">
-  {% include map-filters.html %}
-  <div id="main" class="map-hero">
-    <div id="map" aria-label="Map of video essays and architectural projects"></div>
-    <div class="toggle" role="group" aria-label="View"><button id="bMap" aria-pressed="true">Map</button><button id="bList" aria-pressed="false">List</button></div>
-    <div class="legend" id="legend"></div>
-    <div id="list"></div>
-    <section class="card" id="card" aria-live="polite"></section>
-    <a class="fullmap" href="{{ root }}/map-draft">Open full map</a>
-  </div>
-  <noscript><p>The interactive map needs JavaScript. Read the stories on the <a href="{{ root }}/posts">posts page</a>.</p></noscript>
+  {% include project-map.html %}
 </section>
 
 <section id="episodes" class="wrap">
@@ -63,19 +51,16 @@
   <p><a href="https://www.instagram.com/laszlo_architectpalette/">More on Instagram</a> · <a href="https://www.youtube.com/@ArchitectsPalette">and YouTube</a></p>
 </section>
 
-<section id="practice" class="wrap">
-  <h2>Practice Notes</h2>
-  {% assign notes = site.posts | where_exp: "p", "p.categories contains 'Posts'" %}
-  <div class="notes">
-    {% for post in notes limit:3 %}
-    <a class="note" href="{{ root }}{{ post.url }}">
-      <span class="mono">{{ post.date | date: "%b %-d, %Y" }}</span>
-      <strong>{{ post.title }}</strong>
-      <span class="ex">{{ post.excerpt | strip_html | strip_newlines | truncatewords: 24 }}</span>
-    </a>
+<section id="posts" class="wrap">
+  <h2 id="practice">All posts</h2>
+  {% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+  <div class="archive">{% for year in years %}
+    <div class="archive-year"><h3>{{ year.name }}</h3><ul>
+    {% for post in year.items %}
+      <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d" }}</time></li>
     {% endfor %}
+    </ul></div>{% endfor %}
   </div>
-  <p><a href="{{ root }}/posts">All posts</a></p>
 </section>
 
 <section class="wrap two">
@@ -86,7 +71,9 @@
         <img class="rendering" src="{{ img }}{{ site.data.home.about.artwork }}" alt="Laszlo's ink-and-watercolor rendering of the Wrigley Building" loading="lazy">
         <img class="portrait" src="{{ img }}{{ site.data.home.about.photo }}" alt="Laszlo Andrasi" loading="lazy">
       </div>
-      <div><p>{{ site.data.home.about.text }}</p><p><a href="{{ root }}/about">More about me</a></p></div>
+      <div><p>{{ site.data.home.about.text }}</p>
+        <details><summary>More about me</summary>{% capture biography %}{% include about-bio.md %}{% endcapture %}{{ biography | markdownify }}</details>
+        <a href="https://issuu.com/andrasi_design/docs/architects_palette_portfolio_summer24">View my portfolio</a></div>
     </div>
   </div>
   <div id="commissions">
@@ -96,23 +83,31 @@
       <figure><img src="{{ img }}{{ c.img }}" alt="{{ c.label }}" loading="lazy"><figcaption>{{ c.label }}</figcaption></figure>
       {% endfor %}
     </div>
-    <a class="btn-o" href="{{ root }}/contact">Ask about a house portrait</a>
+    <a class="btn-o" href="#inquiry">Ask about a house portrait</a>
   </div>
 </section>
 
-<section class="wrap last">
-  <h2>Follow</h2>
-  <div class="follow">
-    {% for f in site.data.home.follow %}<a href="{{ f.url }}">{{ f.label }}</a>{% endfor %}
-  </div>
+<section id="contact" class="wrap last">
+  <h2>Contact</h2>
+  <a class="email-link" href="mailto:andrasi.design@gmail.com">andrasi.design@gmail.com</a>
+  <div class="follow">{% for f in site.data.home.follow %}<a href="{{ f.url }}">{{ f.label }}</a>{% endfor %}</div>
+  <details id="inquiry"><summary>House portrait inquiry form</summary>
+    <iframe title="House portrait inquiry" loading="lazy" src="https://docs.google.com/forms/d/e/1FAIpQLSfJbPG_9K9rb7MIWjf-eIlg-IZIUE6hRreAsfX8Tq38J3FtSQ/viewform?embedded=true"></iframe>
+  </details>
 </section>
-
+<script>
+  function openInquiry(){if(location.hash==='#inquiry')document.getElementById('inquiry').open=true}
+  window.addEventListener('hashchange',openInquiry);
+  document.querySelector('a[href="#inquiry"]').addEventListener('click',()=>document.getElementById('inquiry').open=true);
+  openInquiry();
+</script>
 <script>
   window.AP_ROOT = "{{ root }}";
   window.AP_COOP = window.matchMedia && matchMedia('(max-width: 767px)').matches;
   window.AP_BUILDINGS = {{ site.data.buildings | concat: site.data.projects | jsonify }};
 </script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
-<script src="https://laz-ap.github.io/thoughts/assets/map/map.js" defer></script>
+<script src="https://laz-ap.github.io/thoughts/assets/map/map.js?v=3" defer></script>
 </body>
 </html>
+{% endif %}

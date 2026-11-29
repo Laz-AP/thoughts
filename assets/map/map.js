@@ -1,7 +1,20 @@
 const B=window.AP_BUILDINGS||[], ROOT=window.AP_ROOT||'', IMG=p=>p?ROOT+'/assets/img/'+p:'', LINK=p=>p?(/^https?:/.test(p)?p:ROOT+'/'+p):'', RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, $=id=>document.getElementById(id);
 const card=$('card'), main=$('main');
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function highlight(id){
+  $('list').querySelectorAll('[data-id]').forEach(row=>{
+    if(row.dataset.id===id)row.setAttribute('aria-current','true');
+    else row.removeAttribute('aria-current');
+  });
+}
 function open(b){
+  highlight(b.id);
+  const current=$('list').querySelector('[aria-current]');
+  if(current){
+    const panel=current.closest('.city-index');
+    const row=current.getBoundingClientRect(), bounds=panel.getBoundingClientRect();
+    if(row.top<bounds.top||row.bottom>bounds.bottom)panel.scrollTop+=row.top-bounds.top-24;
+  }
   card.innerHTML=`<button class="x" aria-label="Close card">×</button><h2>${esc(b.name)}</h2><small>${esc(b.story)}</small>
   <p>${esc(b.summary)}</p>${b.location_note?`<p class="map-location-note">${esc(b.location_note)}</p>`:''}${b.sketch?`<img class="main" id="mainImg" src="${IMG(b.sketch)}" alt="${esc(b.image_alt||b.name)}">`:''}
   ${b.thumbs?.length>1?`<div class="thumbs">${b.thumbs.map(t=>`<img src="${IMG(t)}" alt="" data-src="${IMG(t)}">`).join('')}</div>`:''}
@@ -38,8 +51,12 @@ function refresh(){
   locationSelect.replaceChildren(new Option('All locations',''),...regions.map(r=>new Option(r,r)));
   locationSelect.value=regions.includes(selected)?selected:'';
   visible=matching.filter(b=>!locationSelect.value||b.region===locationSelect.value);
-  const groups=[...new Set(visible.map(b=>b.region))];
-  $('list').innerHTML=groups.map(r=>`<div class="rh">${esc(r)}</div>`+visible.filter(b=>b.region===r).map(b=>`<button class="item" data-id="${b.id}">${b.sketch?`<img src="${IMG(b.sketch)}" alt="">`:`<span class="item-ph ${b.kind}"></span>`}<span><b>${esc(b.name)}</b><br><small>${esc(b.story)}</small><br>${esc(b.summary)}</span></button>`).join('')).join('');
+  const cities=[...new Set(visible.map(b=>b.city))].sort();
+  $('list').innerHTML=cities.map(city=>{
+    const items=visible.filter(b=>b.city===city);
+    const rows=items.map(b=>`<button class="index-work" data-id="${esc(b.id)}"><i class="dot-${esc(b.kind)}" aria-hidden="true"></i>${esc(b.name)}</button>`).join('');
+    return `<section class="city-group"><h3>${esc(city)}</h3>${rows}</section>`;
+  }).join('');
   const kinds=new Set(visible.map(b=>b.kind));
   $('legend').innerHTML=[['video','','Video essay'],['project','k','Project'],['site','s','Site']].filter(([k])=>kinds.has(k)).map(([,c,label])=>`<i class="${c}"></i>${label}`).join(' &nbsp; ');
   closeCard();
@@ -50,7 +67,8 @@ $('list').addEventListener('click',event=>{
   const item=event.target.closest('[data-id]');
   if(!item)return;
   const building=visible.find(b=>b.id===item.dataset.id);
-  view(!map);goTo(building);open(building);
+  view(false);
+  goTo(building);open(building);
 });
 const buttons=document.querySelectorAll('.map-kinds button');
 buttons.forEach(btn=>btn.onclick=()=>{
@@ -61,13 +79,25 @@ buttons.forEach(btn=>btn.onclick=()=>{
 });
 locationSelect.onchange=refresh;
 refresh();
-function view(l){main.classList.toggle('list',l);$('bList').setAttribute('aria-pressed',l);$('bMap').setAttribute('aria-pressed',!l)}
-$('bMap').onclick=()=>view(false);$('bList').onclick=()=>view(true);
-function closeCard(){card.classList.remove('open');main.classList.remove('has-card')}
+function view(showIndex){
+  main.classList.toggle('index-open',showIndex);
+  $('index-switch').setAttribute('aria-expanded',String(showIndex));
+}
+$('index-switch').onclick=()=>view(!main.classList.contains('index-open'));
+function closeCard(){card.classList.remove('open');main.classList.remove('has-card');highlight(null)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCard()});
 const COLORS={video:['#f88379','#c4493e'],site:['#fbd0cb','#c4493e'],project:['#1a1a1a','#1a1a1a']};
 try{
-  map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/positron',center:[-87.6305,41.8788],zoom:14.6,attributionControl:{compact:true},cooperativeGestures:!!window.AP_COOP});
+  map=new maplibregl.Map({container:'map',center:[-87.6305,41.8788],zoom:14.6,attributionControl:{compact:true},cooperativeGestures:!!window.AP_COOP});
+  // Keep the world view free of lettering. Bring cities and street names back in stages.
+  map.setStyle('https://tiles.openfreemap.org/styles/positron',{transformStyle:(_previous,style)=>{
+    const thresholds={label_city:7,label_city_capital:7,label_town:11,'highway-name-major':14,'highway-name-minor':16};
+    return {...style,layers:style.layers.flatMap(layer=>{
+      if(layer.type!=='symbol')return [layer];
+      const threshold=thresholds[layer.id];
+      return threshold===undefined?[]:[{...layer,minzoom:Math.max(layer.minzoom||0,threshold)}];
+    })};
+  }});
   map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-left');
   const cityZoom=12, outlineZoom=15.5;
   const pins={}, outlined={}, cities=new Map();

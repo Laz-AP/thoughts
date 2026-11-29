@@ -1,6 +1,7 @@
 ---
-layout: category
-title: Posts
-category: Posts
+layout: section-redirect
+title: All posts
 permalink: /posts
+section: posts
+sitemap: false
 ---

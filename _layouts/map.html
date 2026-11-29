@@ -9,26 +9,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-<link rel="stylesheet" href="https://laz-ap.github.io/thoughts/assets/map/map.css?v=2">
+<link rel="stylesheet" href="https://laz-ap.github.io/thoughts/assets/map/map.css?v=3">
+<link rel="stylesheet" href="{{ '/assets/home/home.css' | relative_url }}?v=3">
 </head>
-<body>
-<header>
-  <a class="home" href="https://laz-ap.github.io/thoughts/home-draft">Architect's Palette</a>
-  <div class="toggle" role="group" aria-label="View"><button id="bMap" aria-pressed="true">Map</button><button id="bList" aria-pressed="false">List</button></div>
-</header>
-{% include map-filters.html %}
-<main id="main">
-  <div id="map" aria-label="Map of video essays and architectural projects"></div>
-  <div class="legend" id="legend"></div>
-  <div id="list"></div>
-  <section class="card" id="card" aria-live="polite"></section>
-</main>
-<noscript><div class="noscript">The interactive map needs JavaScript. Read the stories on the <a href="https://laz-ap.github.io/thoughts/posts">posts page</a>.</div></noscript>
+<body class="home full-map-page">
+{% include header.html %}
+{% include project-map.html %}
 <script>
   window.AP_ROOT = "https://laz-ap.github.io/thoughts";
   window.AP_BUILDINGS = {{ site.data.buildings | concat: site.data.projects | jsonify }};
 </script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="https://laz-ap.github.io/thoughts/assets/map/map.js"></script>
+<script src="https://laz-ap.github.io/thoughts/assets/map/map.js?v=3"></script>
 </body>
 </html>

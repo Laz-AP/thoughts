@@ -1,5 +1,5 @@
 <!doctype html>
-<html>
+<html lang="en">
   {% include head.html %}
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YB2QS80XXK"></script>
@@ -10,13 +10,9 @@
 
   gtag('config', 'G-YB2QS80XXK');
 </script>
-  <body>
-    <div class="container">
-      {% include header.html %}
-      <div class="content-wrapper">
-        {{ content }}
-      </div>
-      {% include footer.html %}
-    </div>
+  <body class="home reading">
+    {% include header.html %}
+    <main class="reading-body">{{ content }}</main>
+    {% include footer.html %}
   </body>
 </html>

@@ -1,0 +1,13 @@
+{% include map-filters.html %}
+<div id="main" class="project-map">
+  <aside class="city-index" aria-label="Work by city">
+    <h2>Work by city</h2>
+    <div id="legend" class="index-key"></div>
+    <div id="list"></div>
+  </aside>
+  <div class="map-panel">
+    <div id="map" aria-label="Map of video essays and architectural projects"></div>
+    <section class="card" id="card" aria-live="polite"></section>
+  </div>
+</div>
+<noscript>The interactive map requires JavaScript. <a href="{{ '/' | relative_url }}#posts">Browse the post archive</a>.</noscript>

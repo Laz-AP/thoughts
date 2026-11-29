@@ -1,6 +1,6 @@
 ---
 layout: landing
-title: Home (draft)
+title: Home
 permalink: /home-draft
 sitemap: false
 noindex: true

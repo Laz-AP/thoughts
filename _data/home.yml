@@ -1,12 +1,12 @@
 # Content for the draft homepage (/home-draft). Edit here; the page rebuilds from this file.
 episode:
   eyebrow: Latest episode
-  title: The Monadnock Building
-  video_id: q4H36vUXXDM
-  post: Monadnock-Building
+  title: The Wrigley Building, Inside and Out
+  video_id: JJ6_4mTNuN0
+  post: Wrigley-Building
   thumbs:
-    - {img: Buildings/monadnock/line-drawing.jpg, label: Pen sketch}
-    - {img: Buildings/monadnock/colorized.jpg, label: Colorized}
+    - {img: Buildings/wrigley/riverwalk.jpg, label: Riverwalk napkin sketch}
+    - {img: Buildings/wrigley/ink-and-watercolor.jpg, label: Ink and watercolor}
 
 sketches:
   - {img: Home/sketch-1.jpg, label: Monadnock Building}

@@ -103,7 +103,10 @@ try{
     const z=map.getZoom();
     B.forEach(b=>{
       if(!outlined[b.id]){
-        if(b.footprint) addOutline(b,{type:'Polygon',coordinates:b.footprint});
+        if(b.footprint){
+          const geometry=Array.isArray(b.footprint)?{type:'Polygon',coordinates:b.footprint}:b.footprint;
+          addOutline(b,geometry);
+        }
         else if(z>=15.5){
           // Use the map's own building shape if it is loaded at this spot.
           const g=pickBuilding(b);

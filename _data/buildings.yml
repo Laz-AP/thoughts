@@ -1,7 +1,7 @@
 # One entry per building on the map. Add an entry and it appears on the map and in the list.
 # kind: video (coral) | site (dashed, site only) | project (black, built work)
 # Image paths are relative to assets/img/. post is the page address on this site.
-# footprint is optional (GeoJSON polygon coordinates); otherwise the outline comes from the map data.
+# footprint accepts a GeoJSON geometry or polygon coordinates; otherwise use the map data.
 - id: home-insurance
   name: Home Insurance Building site
   region: Chicago Loop
@@ -32,3 +32,25 @@
     - Buildings/monadnock/title.jpg
   video: https://www.youtube.com/watch?v=q4H36vUXXDM
   post: Monadnock-Building
+- id: wrigley
+  name: Wrigley Building
+  region: River North
+  story: Building story 03
+  kind: video
+  lat: 41.88946
+  lng: -87.62492
+  summary: The clock tower and North Annex at the Chicago River and Michigan Avenue, seen from the Riverwalk and from inside the building.
+  sketch: Buildings/wrigley/ink-and-watercolor.jpg
+  thumbs:
+    - Buildings/wrigley/ink-and-watercolor.jpg
+    - Buildings/wrigley/riverwalk.jpg
+    - Buildings/wrigley/clock-tower.jpg
+  video: https://youtu.be/JJ6_4mTNuN0
+  post: Wrigley-Building
+  # City of Chicago Building Footprints, IDs 885680 (400 N Michigan) and 885681 (410 N Michigan).
+  # https://data.cityofchicago.org/d/syp8-uezg
+  footprint:
+    type: MultiPolygon
+    coordinates:
+      - [[[-87.624627,41.889623],[-87.624608,41.889604],[-87.624887,41.889308],[-87.625161,41.889282],[-87.625171,41.889525],[-87.624678,41.889618],[-87.624671,41.889626],[-87.624627,41.889623]]]
+      - [[[-87.624627,41.889623],[-87.624671,41.889626],[-87.624537,41.889788],[-87.625181,41.889677],[-87.625190,41.890011],[-87.624374,41.890023],[-87.624362,41.890006],[-87.624468,41.889805],[-87.624627,41.889623]]]

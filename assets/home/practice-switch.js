@@ -4,15 +4,15 @@
   const key = 'architects-palette.paper-turn';
   const root = document.documentElement;
   let layer, timer, frame;
-  let snapshotModule, sound, fallingGlass;
+  let snapshotModule, sound, connectionSound;
   let muted = false;
   try { muted = localStorage.getItem('practice-sounds-muted') === 'true'; } catch {}
 
   function prepare() {
     const digital = document.body.classList.contains('digital');
     if (!sound && !muted) {
-      // Edited CC0 recordings: freesound.org/s/749880/ (page), freesound.org/s/738633/ (glass).
-      sound = new Audio(new URL(digital ? 'book-page-turn.wav' : 'glass-tiles-lift.wav', grainURL));
+      // Page turn adapted from the CC0 recording at freesound.org/s/749880/.
+      sound = new Audio(new URL(digital ? 'book-page-turn.wav' : 'digital-dial.wav', grainURL));
       sound.preload = 'auto';
     }
     if (!digital && !snapshotModule && !motion.matches) {
@@ -28,8 +28,8 @@
   function reset() {
     clearTimeout(timer);
     cancelAnimationFrame(frame);
-    fallingGlass?.pause();
-    fallingGlass = null;
+    connectionSound?.pause();
+    connectionSound = null;
     layer?.remove();
     layer = null;
     delete root.dataset.paperCover;
@@ -162,8 +162,8 @@
       Date.now() - arrival.time < 30000 && ['falling','fading'].includes(arrival.effect)) {
     root.dataset.paperCover = '';
     if (arrival.effect === 'falling' && !muted) {
-      fallingGlass = new Audio(new URL('glass-tiles-fall.wav', grainURL));
-      fallingGlass.preload = 'auto';
+      connectionSound = new Audio(new URL('digital-connect.wav', grainURL));
+      connectionSound.preload = 'auto';
     }
     const hasImage = arrival.effect === 'falling' && arrival.image?.startsWith('data:image/jpeg;base64,');
     if (hasImage) {
@@ -177,7 +177,7 @@
         if (motion.matches) { reset(); return; }
         if (arrival.effect === 'falling') {
           tiles(hasImage);
-          if (!muted) fallingGlass?.play().catch(() => {});
+          if (!muted) connectionSound?.play().catch(() => {});
         }
         else { overlay('fading'); timer = setTimeout(reset, 790); }
         delete root.dataset.paperCover;

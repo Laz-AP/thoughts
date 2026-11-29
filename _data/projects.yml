@@ -1,9 +1,19 @@
 - id: hotel-del-coronado
+  project_url: https://leoadaly.com/project/hotel-del-coronado
+  link_label: View the firm’s project page
+  photo:
+    path: Map/hotel-del-coronado.jpg
+    alt: The historic Hotel del Coronado entrance and its red-roofed towers.
+    credit: Nehrams2020 at English Wikipedia
+    source: https://commons.wikimedia.org/wiki/File:Hotel_del_Coronado_Front.jpg
+    license: CC BY-SA 3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0
   name: Hotel del Coronado
   city: Coronado
   region: Coronado, California
   kind: project
-  story: LEO A DALY · Designer
+  firm: LEO A DALY
+  role: Designer
   summary: Construction documents, model-room design, and public-area interiors for the historic hotel on Coronado Island.
   sketch: Projects/hotel-del-coronado.jpg
   image_alt: Public-area interior from the Hotel del Coronado portfolio study
@@ -14,7 +24,8 @@
   city: San Antonio
   region: San Antonio, Texas
   kind: project
-  story: LEO A DALY · Designer and project architect
+  firm: LEO A DALY
+  role: Designer and project architect
   summary: I led the design of the hotel’s public areas and worked on their architectural development and documentation.
   location_note: 111 E. Pecan Street, downtown San Antonio
   sketch: Projects/intercontinental-san-antonio.jpg
@@ -23,11 +34,14 @@
   lng: -98.492777
   project_url: https://www.ihg.com/intercontinental/hotels/us/en/san-antonio/satpn/hoteldetail
 - id: west-la-va
+  project_url: https://www.spl.usace.army.mil/Missions/Mega-Projects/Veterans-Affairs-Medical-Facilities/
+  link_label: View the VA project overview
   name: West Los Angeles VA Patient Tower
   city: Los Angeles
   region: Los Angeles, California
   kind: project
-  story: LEO A DALY · Designer
+  firm: LEO A DALY
+  role: Designer
   summary: Exterior design for the patient tower, including shading studies, parametric modeling, and animated walkthroughs.
   location_note: West Los Angeles VA Medical Center campus
   sketch: Projects/west-la-va.jpg
@@ -36,11 +50,14 @@
   lng: -118.45846
   zoom: 14
 - id: saint-francis
+  project_url: https://www.saintfrancis.com/saint-francis-hospital-muskogee-expansion
+  link_label: View the hospital expansion
   name: Saint Francis Patient Tower
   city: Muskogee
   region: Muskogee, Oklahoma
   kind: project
-  story: LEO A DALY · Lead designer
+  firm: LEO A DALY
+  role: Lead designer
   summary: I led the patient tower design shown in my portfolio for Saint Francis Hospital Muskogee.
   location_note: Saint Francis Hospital Muskogee campus
   sketch: Projects/saint-francis.jpg
@@ -49,11 +66,14 @@
   lng: -95.40616
   zoom: 14
 - id: mammee-bay
+  project_url: assets/img/Projects/mammee-bay.jpg
+  link_label: View the resort design rendering
   name: Jamaica Luxury Resort Master Plan
   city: Mammee Bay
   region: Mammee Bay, Jamaica
   kind: project
-  story: LEO A DALY · Designer and project architect
+  firm: LEO A DALY
+  role: Designer and project architect
   summary: Resort planning, design coordination, and documentation for a Caribbean beachfront site. My portfolio studies the overall resort layout and its individual venues.
   location_note: Approximate location in the Mammee Bay area
   sketch: Projects/mammee-bay.jpg
@@ -62,23 +82,38 @@
   lng: -77.15734
   zoom: 12
 - id: aurora-anguilla
+  photo:
+    path: Map/aurora-anguilla.jpg
+    alt: The resort at Rendezvous Bay in 2009, before the Aurora renovation.
+    credit: therealaxalady
+    source: https://commons.wikimedia.org/wiki/File:Cuisinart,_Rendezvous_Bay,_Anguilla_2009.jpg
+    license: CC BY 2.0
+    license_url: https://creativecommons.org/licenses/by/2.0
+    caption: Rendezvous Bay in 2009, before the renovation.
   name: Aurora Anguilla Resort & Golf Club
   city: Rendezvous Bay
   region: Rendezvous Bay, Anguilla
   kind: project
-  story: LEO A DALY
-  summary: Hospitality design work with LEO A DALY on the resort at Rendezvous Bay.
+  firm: LEO A DALY
+  summary: The renovation of this 300-acre resort at Rendezvous Bay brought guest villas, restaurants, the spa, and the golf club into a single hospitality project.
   location_note: Resort location
   lat: 18.17791
   lng: -63.11670
   zoom: 14
   project_url: https://leoadaly.com/project/aurora-anguilla-resort-golf-club
 - id: ryan-field
+  photo:
+    path: Map/ryan-field.jpg
+    alt: The southwest entrance of the new Ryan Field in October 2026.
+    credit: Candycaneman
+    source: https://commons.wikimedia.org/wiki/File:New_Ryan_Field_seen_from_Central_St_and_Ashland_Ave_in_Evanston,_Illinois,_USA_(2026-10-09).jpg
+    license: CC0
+    license_url: https://creativecommons.org/publicdomain/zero/1.0/deed.en
   name: Ryan Field
   city: Evanston
   region: Evanston, Illinois
   kind: project
-  story: Perkins&Will
+  firm: Perkins&Will
   summary: My work with Perkins&Will on Northwestern University’s football stadium on Central Street.
   lat: 42.06538
   lng: -87.69249
@@ -88,7 +123,7 @@
   city: Huntley
   region: Huntley, Illinois
   kind: project
-  story: Perkins&Will
+  firm: Perkins&Will
   summary: Outpatient specialty care at 10390 Haligus Road on the Northwestern Medicine Huntley Hospital campus.
   lat: 42.1781
   lng: -88.3996
@@ -98,7 +133,7 @@
   city: Diriyah
   region: Diriyah, Saudi Arabia
   kind: project
-  story: Perkins&Will and PYR
+  firm: Perkins&Will and PYR
   summary: I worked with Perkins&Will and PYR on the Corinthia hospitality project in Diriyah, northwest of Riyadh.
   location_note: Approximate location in the Diriyah district
   lat: 24.735
@@ -106,6 +141,8 @@
   zoom: 12
   project_url: https://www.corinthia.com/en-gb/riyadh/
 - id: reliance-jamnagar
+  project_url: https://www.ril.com/about/manufacturing-locations
+  link_label: View the Jamnagar facility listing
   name: Reliance Factory Master Plan
   city: Jamnagar
   region: Jamnagar, India

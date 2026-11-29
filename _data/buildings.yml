@@ -3,6 +3,13 @@
 # Image paths are relative to assets/img/. post is the page address on this site.
 # footprint accepts a GeoJSON geometry or polygon coordinates; otherwise use the map data.
 - id: home-insurance
+  architect: William Le Baron Jenney
+  photo:
+    path: Map/home-insurance.jpg
+    alt: Historic corner view of the Home Insurance Building before demolition.
+    credit: Chicago Architectural Photographing Company
+    source: https://commons.wikimedia.org/wiki/File:Home_Insurance_Building.JPG
+    license: Public domain
   city: Chicago
   name: Home Insurance Building site
   region: Chicago Loop
@@ -10,7 +17,7 @@
   kind: video
   lat: 41.87972
   lng: -87.63194
-  summary: The 1884 Jenney building often called the first skyscraper. Demolished in 1931.
+  summary: An iron frame helped carry the exterior walls of this early Chicago skyscraper. It opened in 1885 and stood at LaSalle and Adams until its demolition in 1931.
   sketch: Buildings/home-insurance/sketch.jpg
   thumbs:
     - Buildings/home-insurance/sketch.jpg
@@ -19,6 +26,14 @@
   post: Home-Insurance-Building-Site
   footprint: [[[-87.632049,41.879608],[-87.631831,41.879608],[-87.631831,41.879832],[-87.632049,41.879832],[-87.632049,41.879608]]]
 - id: monadnock
+  architect: Burnham & Root (north half) and Holabird & Roche (south half)
+  photo:
+    path: Map/monadnock.jpg
+    alt: The Monadnock Building seen from Jackson Boulevard and Dearborn Street.
+    credit: David K. Staub
+    source: https://commons.wikimedia.org/wiki/File:Monadnock.jpg
+    license: CC BY-SA 2.5
+    license_url: https://creativecommons.org/licenses/by-sa/2.5
   city: Chicago
   name: Monadnock Building
   region: Chicago Loop
@@ -26,7 +41,7 @@
   kind: video
   lat: 41.877706
   lng: -87.629494
-  summary: Sixteen stories of load-bearing brick, once the tallest of its kind.
+  summary: The north half rises sixteen stories on load-bearing brick walls. Its steel-framed southern addition shows how quickly Chicago tower construction was changing.
   sketch: Buildings/monadnock/line-drawing.jpg
   thumbs:
     - Buildings/monadnock/line-drawing.jpg
@@ -37,6 +52,12 @@
   # City of Chicago Building Footprints, ID 360441 (53 W Jackson).
   footprint: [[[-87.629668,41.876972],[-87.629690,41.877543],[-87.629668,41.877543],[-87.629689,41.878079],[-87.629438,41.878085],[-87.629395,41.876977],[-87.629668,41.876972]]]
 - id: wrigley
+  architect: Graham, Anderson, Probst & White
+  photo:
+    path: Buildings/wrigley/river-view-1925.jpg
+    alt: The Wrigley Building viewed across the Chicago River around 1925.
+    credit: Wrigley Company Archives, circa 1925
+    source: Wrigley-Building
   city: Chicago
   name: Wrigley Building
   region: River North

@@ -7,6 +7,24 @@ function highlight(id){
     else row.removeAttribute('aria-current');
   });
 }
+function cardGallery(b) {
+  const media = [];
+  if (b.photo) media.push({...b.photo, type: 'Photo'});
+  const drawings = b.thumbs?.length ? b.thumbs : b.sketch ? [b.sketch] : [];
+  for (const path of drawings) {
+    const project = b.kind === 'project';
+    const alt = path === b.sketch && b.image_alt ? b.image_alt : b.name + ' · ' + path.split('/').pop().split('.')[0].replaceAll('-', ' ');
+    media.push({path, alt, type: project ? 'Portfolio image' : 'Episode artwork',
+      credit: project ? 'Laszlo Andrasi’s portfolio · ' + b.firm : 'Architect’s Palette'});
+  }
+  return media;
+}
+function cardFigure(image) {
+  const credit = image.source ? `<a href="${esc(LINK(image.source))}" target="_blank" rel="noopener">${esc(image.credit)}</a>` : esc(image.credit);
+  const license = image.license_url ? `<a href="${esc(image.license_url)}" target="_blank" rel="noopener">${esc(image.license)}</a>` : esc(image.license || '');
+  return `<img class="card-photo" src="${esc(IMG(image.path))}" alt="${esc(image.alt)}">
+    <figcaption>${image.caption ? esc(image.caption) + ' ' : ''}${image.type}: ${credit}${license ? ' · ' + license : ''}</figcaption>`;
+}
 function open(b){
   highlight(b.id);
   const current=$('list').querySelector('[aria-current]');
@@ -15,15 +33,28 @@ function open(b){
     const row=current.getBoundingClientRect(), bounds=panel.getBoundingClientRect();
     if(row.top<bounds.top||row.bottom>bounds.bottom)panel.scrollTop+=row.top-bounds.top-24;
   }
-  card.innerHTML=`<button class="x" aria-label="Close card">×</button><h2>${esc(b.name)}</h2><small>${esc(b.story)}</small>
-  <p>${esc(b.summary)}</p>${b.location_note?`<p class="map-location-note">${esc(b.location_note)}</p>`:''}${b.sketch?`<img class="main" id="mainImg" src="${IMG(b.sketch)}" alt="${esc(b.image_alt||b.name)}">`:''}
-  ${b.thumbs?.length>1?`<div class="thumbs">${b.thumbs.map(t=>`<img src="${IMG(t)}" alt="" data-src="${IMG(t)}">`).join('')}</div>`:''}
-  ${b.project_url?`<a class="btn s" href="${LINK(b.project_url)}" target="_blank" rel="noopener">Project information</a>`:''}
-  ${b.video?`<a class="btn p" href="${LINK(b.video)}" target="_blank" rel="noopener">Watch the episode</a>`:''}
-  ${b.post?`<a class="btn s" href="${LINK(b.post)}" target="_blank" rel="noopener">Read the write-up</a>`:''}`;
+  const images = cardGallery(b);
+  const firm = b.firm ? `Firm · ${esc(b.firm)}${b.role ? ' · ' + esc(b.role) : ''}` : '';
+  const byline = firm || (b.architect ? 'Original architect · ' + esc(b.architect) : esc(b.story || ''));
+  const url = b.project_url || b.post;
+  const linkLabel = b.link_label || (b.post ? 'Read the building story' : 'View project');
+  card.innerHTML = `<div class="card-heading"><h2 id="card-title">${esc(b.name)}</h2><button type="button" class="x" aria-label="Close card">×</button></div>
+    <div class="card-body">
+      ${images.length ? `<figure class="card-figure">${cardFigure(images[0])}</figure>` : ''}
+      <p class="card-byline">${byline}</p><p>${esc(b.summary)}</p>
+      ${b.location_note ? `<p class="map-location-note">${esc(b.location_note)}</p>` : ''}
+      ${images.length > 1 ? `<div class="card-thumbs" role="group" aria-label="Project images">${images.map((img, index) =>
+        `<button type="button" aria-pressed="${index === 0}" aria-label="${esc(img.alt)}"><img alt="" src="${esc(IMG(img.path))}"></button>`).join('')}</div>` : ''}
+      ${b.video ? `<a class="card-video" href="${esc(LINK(b.video))}" target="_blank" rel="noopener">Watch the video essay</a>` : ''}
+    </div>
+    ${url ? `<a class="card-link" href="${esc(LINK(url))}" target="_blank" rel="noopener">${esc(linkLabel)} <span aria-hidden="true">↗</span></a>` : ''}`;
   card.classList.add('open');main.classList.add('has-card');
   card.querySelector('.x').onclick=closeCard;
-  card.querySelectorAll('.thumbs img').forEach(i=>i.onclick=()=>$('mainImg').src=i.dataset.src);
+  const thumbnails = card.querySelectorAll('.card-thumbs button');
+  thumbnails.forEach((button, index) => button.onclick = () => {
+    card.querySelector('.card-figure').innerHTML = cardFigure(images[index]);
+    thumbnails.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  });
   card.querySelector('.x').focus({preventScroll:true});
 }
 let map=null;

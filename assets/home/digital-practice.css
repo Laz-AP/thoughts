@@ -16,17 +16,8 @@ body.digital{
 }
 .digital-heading{padding:42px 0}
 .digital-heading h1{margin:0;font-size:clamp(4rem,7.8vw,7.4rem);font-weight:500;letter-spacing:-.065em;line-height:.91}
-.approach-intro{max-width:41ch;margin:24px 16px 0 0;color:var(--mute);line-height:1.6}
-.development-status{margin:28px 0 0;color:var(--coral);font:14px/1.6 ui-monospace,monospace}
-.development-status::before{content:"";display:inline-block;background:currentColor;width:7px;height:7px;margin:0 10px 2px 0}
-.workflow-studies{min-width:0;margin:30px 0 30px clamp(12px,3vw,44px);padding:clamp(12px,2vw,24px);background:#111a1e;border:1px solid var(--line)}
-.workflow-picker:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;color:var(--mute);font:13px/1.4 ui-monospace,monospace}
-.workflow-picker select{max-width:100%;min-width:0;min-height:44px;padding:4px 8px;border:1px solid #68797c;border-radius:0;background:#101519;color:var(--ink);font:15px/1.4 system-ui,sans-serif}
-.workflow-studies video{width:100%;aspect-ratio:15/8;display:block;object-fit:contain;background:#101519}
-.workflow-studies h2{font-size:clamp(19px,2.1vw,30px);line-height:1.15;font-weight:500;margin:18px 0 6px}
-.workflow-studies p{font-size:15px;max-width:64ch;margin:10px 0}
-.workflow-studies .study-credit{font:12px/1.5 ui-monospace,monospace;color:var(--mute);margin:0}
-.workflow-studies a{text-underline-offset:3px}
+.approach-diagram{display:block;min-width:0;margin:28px 0 28px clamp(12px,3vw,44px)}
+.approach-diagram img{display:block;width:100%;height:auto}
 .practice-notes{display:grid;grid-template-columns:4fr 6fr;align-items:baseline;padding:30px 0;border-bottom:1px solid var(--line)}
 .practice-notes:last-child{margin-bottom:48px}
 .practice-notes p{margin:0;color:var(--mute)}
@@ -41,7 +32,7 @@ body.digital{
   .digital-cover,.practice-notes{grid-template-columns:1fr}
   .digital-cover{min-height:0}
   .digital-heading{padding:48px 0 0}
-  .workflow-studies{margin:22px 0}
+  .approach-diagram{margin:22px 0}
   .practice-notes{gap:10px}
 }
 @media(max-width:767px){.digital :is(section[id],#practice-notes){scroll-margin-top:12px}}

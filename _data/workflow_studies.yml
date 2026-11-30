@@ -1,0 +1,27 @@
+- id: va-shading
+  project: West Los Angeles VA Patient Tower
+  question: How deep should a window shade be?
+  credit: LEO A DALY · Laszlo Andrasi, exterior design
+  text: I used parametric models to study shading on the patient tower. In this schematic, the window stays fixed while the fin projects farther out. Watch the shadow move across the glass, then compare the study with the project rendering.
+  video: /assets/home/workflows/va-shading.mp4
+  poster: /assets/home/workflows/va-shading.png
+  link: /assets/img/Projects/west-la-va.jpg
+  link_text: View the tower rendering
+- id: ecosystem-archival
+  project: Ecosystem Archival
+  question: What could a library gain by taking part of it away?
+  credit: Perkins&Will · Laszlo Andrasi, Jason Pieper, Natalie Salk, and Nico Hsu
+  text: Our Phil Freelon competition team used Speckle and Forma to explore a new life for the San Francisco Public Library. This schematic steps back the building mass to make room for planting, then reveals our competition proposal.
+  video: /assets/home/workflows/ecosystem-archival.mp4
+  poster: /assets/home/workflows/ecosystem-archival.png
+  link: /Phil-Freelon-2024
+  link_text: Read about the proposal
+- id: splash
+  project: SPLASH · AEC Tech hackathon
+  question: What changes when a designer adds an overhang?
+  credit: Laszlo Andrasi and the AEC Tech 2024 SPLASH team
+  text: In our original screen recording, we change an overhang on a Villa Savoye demonstration model. Speckle Automate triggers the Grasshopper analyses so the team can review updated solar radiation and structural loads from the same design change.
+  video: /assets/img/Micro-Automation-in-Design/Analysis Live Demo.mp4
+  poster: /assets/home/workflows/splash.jpg
+  link: /Micro-Automation-in-Design
+  link_text: Explore the workflow and team credits

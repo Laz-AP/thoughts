@@ -13,7 +13,7 @@ digital_practice: true
   <title>{{ page.title }} | {{ site.title }}</title>
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/home/digital-palette.svg' | relative_url }}?v=2">
   <link rel="stylesheet" href="{{ '/assets/home/home.css' | relative_url }}?v=14">
-  <link rel="stylesheet" href="{{ '/assets/home/digital-practice.css' | relative_url }}?v=3">
+  <link rel="stylesheet" href="{{ '/assets/home/digital-practice.css' | relative_url }}?v=4">
 <script src="{{ '/assets/home/practice-switch.js' | relative_url }}?v=9"></script>
 </head>
 <body class="home digital">
@@ -25,7 +25,7 @@ digital_practice: true
         <p class="approach-intro">I work with project teams to explore how digital tools can help us design more thoughtfully, collaborate more effectively, and make better-informed decisions.</p>
         <p class="development-status">Under development…</p>
       </div>
-      <img class="digital-mesh" src="{{ '/assets/home/fold-study.svg' | relative_url }}" width="680" height="440" alt="">
+      {% include workflow-studies.html %}
     </section>
     <section class="practice-notes" id="blogs">
       <h2 id="practice-notes">Blogs</h2>

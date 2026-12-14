@@ -70,10 +70,24 @@ function boundsFor(items){
   items.forEach(b=>bounds.extend([b.lng,b.lat]));
   return bounds;
 }
+const globeCenter=[-76,29];
+function globeZoom(latitude=globeCenter[1]){
+  const {clientWidth,clientHeight}=$('map');
+  // Convert the desired screen radius to MapLibre's latitude-dependent world scale.
+  const radius=Math.min(clientWidth,clientHeight)*.42;
+  const distance=clientHeight*1.5;
+  const scale=radius/(1-radius/distance);
+  return Math.log2(scale*2*Math.PI*Math.cos(latitude*Math.PI/180)/512);
+}
+function showGlobe(duration=RM?0:900){
+  map.easeTo({center:globeCenter,zoom:globeZoom(),bearing:0,pitch:0,duration});
+}
 function fitTo(items,duration=RM?0:650){
   if(!map||!items.length)return;
   if(items.length===1){goTo(items[0]);return}
-  map.fitBounds(boundsFor(items),{padding:48,maxZoom:14.6,duration});
+  const bounds=boundsFor(items);
+  if(bounds.getEast()-bounds.getWest()>100){showGlobe(duration);return}
+  map.fitBounds(bounds,{padding:48,maxZoom:14.6,duration});
 }
 function refresh(){
   const matching=B.filter(b=>kind==='all'||b.kind===kind);
@@ -117,9 +131,17 @@ function view(showIndex){
 $('index-switch').onclick=()=>view(!main.classList.contains('index-open'));
 function closeCard(){card.classList.remove('open');main.classList.remove('has-card');highlight(null)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCard()});
-const COLORS={video:['#f88379','#c4493e'],site:['#fbd0cb','#c4493e'],project:['#1a1a1a','#1a1a1a']};
+const COLORS={video:['#f88379','#c4493e'],site:['#fbd0cb','#c4493e'],project:['#008b83','#006961']};
 try{
-  map=new maplibregl.Map({container:'map',center:[-87.6305,41.8788],zoom:14.6,attributionControl:{compact:true},cooperativeGestures:!!window.AP_COOP});
+  map=new maplibregl.Map({container:'map',center:globeCenter,zoom:globeZoom(),minZoom:-2,attributionControl:{compact:true},cooperativeGestures:!!window.AP_COOP});
+  let overviewZoom=globeZoom();
+  map.on('resize',()=>{
+    const newZoom=globeZoom();
+    const latitude=map.getCenter().lat;
+    const previousZoom=globeZoom(latitude)+overviewZoom-newZoom;
+    overviewZoom=newZoom;
+    if(Math.abs(map.getZoom()-previousZoom)<.05)map.setZoom(globeZoom(latitude));
+  });
   // Read the WebGL buffer during paint; keeping it alive between frames slows normal panning.
   window.AP_captureMapFrame = () => new Promise(resolve => {
     map.once('render', () => {
@@ -131,13 +153,32 @@ try{
   // Keep the world view free of lettering. Bring cities and street names back in stages.
   map.setStyle('https://tiles.openfreemap.org/styles/positron',{transformStyle:(_previous,style)=>{
     const thresholds={label_city:7,label_city_capital:7,label_town:11,'highway-name-major':14,'highway-name-minor':16};
-    return {...style,layers:style.layers.flatMap(layer=>{
+    const layers=style.layers.flatMap(layer=>{
       if(layer.type!=='symbol')return [layer];
       const threshold=thresholds[layer.id];
       return threshold===undefined?[]:[{...layer,minzoom:Math.max(layer.minzoom||0,threshold)}];
-    })};
+    });
+    // Dissolve the dotted atlas into the detailed street map as the camera approaches.
+    const fade=['interpolate',['linear'],['zoom'],2.8,1,4.4,0];
+    layers.push(
+      {id:'globe-paper',type:'background',maxzoom:4.4,paint:{'background-color':'#fffefa','background-opacity':fade}},
+      {id:'land-dots',type:'circle',source:'land-dots',maxzoom:4.4,paint:{
+        'circle-color':'#111111','circle-opacity':fade,
+        'circle-radius':['interpolate',['linear'],['zoom'],-1,.9,1,1.6,2,2.1,3,2.5,4.4,3]
+      }}
+    );
+    const sources={...style.sources,'land-dots':{type:'geojson',data:ROOT+'/assets/map/land-dots.geojson'}};
+    return {...style,projection:{type:'globe'},sources,layers};
   }});
   map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-left');
+  const reset=document.createElement('button');
+  reset.type='button';
+  reset.className='reset-globe';
+  reset.title='Return to globe';
+  reset.setAttribute('aria-label',reset.title);
+  reset.innerHTML='<svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="8"/><ellipse cx="10" cy="10" rx="3.6" ry="8"/><path d="M2 10h16"/></svg>';
+  reset.onclick=()=>{closeCard();showGlobe()};
+  $('map').querySelector('.maplibregl-ctrl-zoom-in').parentElement.append(reset);
   const cityZoom=12, outlineZoom=15.5;
   const pins={}, outlined={}, cities=new Map();
   function marker(label,kind,location,action){
@@ -157,15 +198,26 @@ try{
     if(!cities.has(city))cities.set(city,[]);
     cities.get(city).push(b);
   });
-  const cityMarkers=[];
-  cities.forEach((projects,city)=>{
-    // A single project keeps its own marker at every zoom, including area-level projects.
-    if(projects.length===1)return;
-    const area=boundsFor(projects);
-    const group={projects,active:projects};
-    group.el=marker(city,'city',area.getCenter(),()=>fitTo(group.active));
-    cityMarkers.push(group);
-  });
+  // At world scale, nearby cities share a target. A pair of dots indicates both kinds of work.
+  const groups=[];
+  function addGroup(projects,splitZoom){
+    const group={projects,splitZoom};
+    group.el=marker('','city',boundsFor(projects).getCenter(),()=>fitTo(group.active));
+    groups.push(group);
+  }
+  const regions=[];
+  for(const projects of cities.values()){
+    const center=boundsFor(projects).getCenter();
+    const region=regions.find(r=>r.center.distanceTo(center)<250000);
+    if(region)region.projects.push(...projects);
+    else regions.push({center,projects:[...projects]});
+  }
+  for(const {projects} of regions){
+    if(new Set(projects.map(b=>b.city)).size>1)addGroup(projects,6.5);
+  }
+  for(const projects of cities.values()){
+    if(projects.length>1)addGroup(projects,cityZoom);
+  }
   fitTo(visible,0);
 
   // Pick the map's own building shape for a point: prefer the polygon that contains it,
@@ -214,8 +266,8 @@ try{
   function syncDots(){
     const z=map.getZoom();
     const clustered=new Set();
-    cityMarkers.forEach(group=>{
-      const show=z<cityZoom&&group.active.length>1;
+    groups.forEach(group=>{
+      const show=z<group.splitZoom&&group.enabled&&!clustered.has(group.active[0].id);
       group.el.hidden=!show;
       if(show)group.active.forEach(b=>clustered.add(b.id));
     });
@@ -224,12 +276,15 @@ try{
     });
   }
   updateMap=()=>{
-    cityMarkers.forEach(group=>{
+    groups.forEach(group=>{
       group.active=group.projects.filter(b=>visible.includes(b));
-      const label=group.projects[0].city+' · '+group.active.length+' works';
+      const names=[...new Set(group.active.map(b=>b.city))];
+      group.enabled=group.splitZoom===cityZoom?group.active.length>1:names.length>1;
+      const label=names.join(', ')+' · '+group.active.length+' works';
       group.el.title=label;
       group.el.setAttribute('aria-label',label);
       group.el.classList.toggle('project',group.active.length>0&&group.active.every(b=>b.kind==='project'));
+      group.el.classList.toggle('mixed',new Set(group.active.map(b=>b.kind)).size>1);
     });
     B.filter(b=>outlined[b.id]).forEach(b=>{
       const visibility=visible.includes(b)?'visible':'none';

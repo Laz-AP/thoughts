@@ -7,6 +7,9 @@
   let snapshotModule, sound, connectionSound;
   let muted = false;
   try { muted = localStorage.getItem('practice-sounds-muted') === 'true'; } catch {}
+  // The digital prototype has opt-in feedback and a direct link back to architecture.
+  const silentArrival = document.currentScript.hasAttribute('data-silent-arrival');
+  if (silentArrival) muted = true;
 
   function prepare() {
     const digital = document.body.classList.contains('digital');
@@ -189,6 +192,7 @@
     reveal();
   }
 
+  if (silentArrival) return;
   document.addEventListener('click', event => {
     const link = event.target.closest?.('a.practice-switch');
     if (!link || motion.matches || event.defaultPrevented || event.button !== 0 ||

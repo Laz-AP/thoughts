@@ -12,7 +12,7 @@ share_image_alt: "Digital Practice, Architect’s Palette. Sunlight passes throu
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#081722">
+  <meta name="theme-color" content="#00131e">
   <title>{{ page.title }} | {{ site.title }}</title>
   {% assign share_url = site.github.url | append: page.url %}
   {% assign share_image_url = site.github.url | append: page.share_image %}
@@ -36,9 +36,9 @@ share_image_alt: "Digital Practice, Architect’s Palette. Sunlight passes throu
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/home/digital-palette.svg' | relative_url }}?v=2">
   <link rel="stylesheet" href="{{ '/assets/home/home.css' | relative_url }}?v=14">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ '/assets/home/oxanium/oxanium-latin.woff2' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/home/digital-practice.css' | relative_url }}?v=7">
+  <link rel="stylesheet" href="{{ '/assets/home/digital-practice.css' | relative_url }}?v=9">
   <script src="{{ '/assets/home/practice-switch.js' | relative_url }}?v=10" data-silent-arrival></script>
-  <script src="{{ '/assets/home/digital-practice.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/home/digital-practice.js' | relative_url }}?v=3" defer></script>
 </head>
 <body class="home digital">
   {% include header.html %}
@@ -48,7 +48,9 @@ share_image_alt: "Digital Practice, Architect’s Palette. Sunlight passes throu
   <main id="overview">
     <section class="digital-cover" id="approach" aria-labelledby="digital-title">
       <div class="digital-heading">
-        <h1 id="digital-title">Digital<br>Practice</h1>
+        <h1 id="digital-title">
+          <img src="{{ '/assets/home/slipstream-grid.svg' | relative_url }}?v=2" alt="Digital Practice" fetchpriority="high">
+        </h1>
         <p class="approach-intro">I work with project teams to explore how digital tools can help us design more thoughtfully, collaborate more effectively, and make better-informed decisions.</p>
       </div>
       <figure class="approach-diagram" id="workflows">

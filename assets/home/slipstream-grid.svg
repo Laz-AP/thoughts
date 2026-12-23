@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1400 700" role="img" aria-labelledby="name">
+  <title id="name">Digital Practice</title>
+  <style>
+    /* The hover layer contains only the ink of the lettering. */
+    #type:target ~ .paper, #type:target ~ .rule {display:none}
+    #type:target ~ .outlines {fill:none}
+  </style>
+  <g id="type"/>
+  <defs>
+    <pattern id="dots" patternUnits="userSpaceOnUse" width="18" height="18" x="-4.5" y="-4.5">
+      <g fill="#00eaf2" opacity=".42">
+        <circle cx="4.5" cy="4.5" r="3.6"/>
+        <circle cx="13.5" cy="13.5" r="3.6"/>
+      </g>
+    </pattern>
+    <!-- Upright masters. Cap height 180, x-height 126, common side bearing 10. -->
+    <path id="i" d="M0 0H52V34H0Z M0 54H52V180H0Z"/>
+    <path id="a" d="M0 54H146V180H0V104H98V86H0Z M48 130H98V150H48Z"/>
+    <path id="t" d="M28 12H80V54H112V90H80V180H28V90H0V54H28Z"/>
+    <path id="c" d="M0 54H124V90H50V144H124V180H0Z"/>
+    <g id="letters" fill-rule="evenodd">
+      <g transform="matrix(1 -.11 -.37 1 369 185)">
+        <path d="M-331 0H198V180H0V66H54V138H144V42H0Z"/>
+        <use xlink:href="#i" x="218"/>
+        <path transform="translate(290)" d="M0 54H146V220H-22L10 186H96V166H0Z M50 90H96V130H50Z"/>
+        <use xlink:href="#i" x="456"/>
+        <use xlink:href="#t" x="528"/>
+        <use xlink:href="#a" x="660"/>
+        <path d="M806 0H878V180H826V10Z"/>
+      </g>
+      <g transform="matrix(1 -.11 -.37 1 245 396)">
+        <path d="M-207 0H198V116H54V180H0V66H54V78H144V42H0Z"/>
+        <path d="M218 54H304V93H270V180H218Z"/>
+        <use xlink:href="#a" x="324"/>
+        <use xlink:href="#c" x="490"/>
+        <use xlink:href="#t" x="634"/>
+        <use xlink:href="#i" x="766"/>
+        <use xlink:href="#c" x="838"/>
+        <path transform="translate(982)" d="M0 54H146V130H48V148L205 165L0 180Z M48 84H98V104H48Z"/>
+      </g>
+
+    </g>
+    <path id="bar" d="M164 625L1330 489L714 578Z"/>
+  </defs>
+  <path class="paper" fill="#00131e" d="M0 0H1400V700H0Z"/>
+  <g class="outlines" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="2" fill="#00131e">
+    <use xlink:href="#letters" transform="translate(-9 14)" stroke="#ff168f"/>
+    <use xlink:href="#letters" transform="translate(-4.5 7)" stroke="#ffe023"/>
+    <use xlink:href="#letters" stroke="#00ecf5"/>
+  </g>
+  <use xlink:href="#letters" fill="url(#dots)" stroke="#00ecf5" stroke-linejoin="miter" stroke-miterlimit="2" stroke-width="6"/>
+  <g class="rule">
+  <g class="outlines" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="2" fill="#00131e">
+    <use xlink:href="#bar" transform="translate(-9 14)" stroke="#ff168f"/>
+    <use xlink:href="#bar" transform="translate(-4.5 7)" stroke="#ffe023"/>
+    <use xlink:href="#bar" stroke="#00ecf5"/>
+  </g>
+  <use xlink:href="#bar" fill="url(#dots)" stroke="#00ecf5" stroke-linejoin="miter" stroke-miterlimit="2" stroke-width="6"/>
+  </g>
+</svg>
